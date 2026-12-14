@@ -107,3 +107,10 @@ the server; the functions in `src/lib/scheduling.ts` can be reused there as they
 ## Deploying
 
 GitHub Pages: the Vite `base` is `/Slotwise/` for production builds (see `vite.config.ts`).
+`.github/workflows/deploy.yml` runs the tests, builds and publishes to
+https://raman365.github.io/Slotwise/ on every push to `main` (and to the current development
+branch while the app is being built). In the repository settings, Pages must use
+**GitHub Actions** as its source.
+
+The app uses `HashRouter`, so deep links such as `/Slotwise/#/book` work on Pages without a
+404 fallback.
