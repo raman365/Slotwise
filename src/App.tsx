@@ -9,6 +9,9 @@ import { Placeholder } from './pages/Placeholder'
 const CalendarPage = lazy(() => import('./pages/Calendar'))
 const AppointmentsPage = lazy(() => import('./pages/Appointments'))
 const PatientsPage = lazy(() => import('./pages/Patients'))
+const BookAppointmentPage = lazy(() => import('./pages/BookAppointment'))
+const StaffPage = lazy(() => import('./pages/Staff'))
+const ServicesPage = lazy(() => import('./pages/Services'))
 const NotFoundPage = lazy(() => import('./pages/NotFound'))
 const PublicBookingPage = lazy(() => import('./pages/PublicBooking'))
 
@@ -30,13 +33,10 @@ export default function App() {
               <Route index element={<DashboardPage />} />
               <Route path="calendar" element={<CalendarPage />} />
               <Route path="appointments" element={<AppointmentsPage />} />
-              <Route
-                path="appointments/new"
-                element={<Placeholder title="Book an Appointment" note="The four-step booking wizard arrives in phase 4." />}
-              />
+              <Route path="appointments/new" element={<BookAppointmentPage />} />
               <Route path="patients/:patientId?" element={<PatientsPage />} />
-              <Route path="staff" element={<Placeholder title="Staff" note="Staff hours and services arrive in phase 4." />} />
-              <Route path="services" element={<Placeholder title="Services" note="Service setup arrives in phase 4." />} />
+              <Route path="staff" element={<StaffPage />} />
+              <Route path="services" element={<ServicesPage />} />
               <Route path="reports" element={<Placeholder title="Reports & Analytics" note="Reports arrive in phase 5." />} />
               <Route path="settings" element={<Placeholder title="Settings" note="Settings arrive in phase 5." />} />
               <Route path="*" element={<NotFoundPage />} />

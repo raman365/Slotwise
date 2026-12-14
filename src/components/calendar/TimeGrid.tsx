@@ -38,6 +38,9 @@ interface TimeGridProps {
   now: Date
   ghost: Ghost | null
   showStaffOnTiles: boolean
+  /** Click on free space inside working hours: start a booking at that time. */
+  onSlotClick?: (date: Date, minutes: number, staffId?: ID) => void
+  slotIntervalMin?: number
 }
 
 const HATCH =
@@ -53,6 +56,8 @@ export function TimeGrid({
   now,
   ghost,
   showStaffOnTiles,
+  onSlotClick,
+  slotIntervalMin = 15,
 }: TimeGridProps) {
   const pxPerMin = hourPx / 60
   const totalHeight = (hours.end - hours.start) * pxPerMin
@@ -129,6 +134,8 @@ export function TimeGrid({
                 now={now}
                 ghost={ghost?.columnKey === c.key ? ghost : null}
                 showStaffOnTiles={showStaffOnTiles}
+                onSlotClick={onSlotClick}
+                slotIntervalMin={slotIntervalMin}
               />
             ))}
 
@@ -163,9 +170,23 @@ interface DayColumnProps {
   now: Date
   ghost: Ghost | null
   showStaffOnTiles: boolean
+  onSlotClick?: (date: Date, minutes: number, staffId?: ID) => void
+  slotIntervalMin: number
 }
 
-function DayColumn({ column, hours, pxPerMin, height, selectedId, onOpen, now, ghost, showStaffOnTiles }: DayColumnProps) {
+function DayColumn({
+  column,
+  hours,
+  pxPerMin,
+  height,
+  selectedId,
+  onOpen,
+  now,
+  ghost,
+  showStaffOnTiles,
+  onSlotClick,
+  slotIntervalMin,
+}: DayColumnProps) {
   const { patientById, serviceById, staffById } = useLookups()
   const { setNodeRef, isOver } = useDroppable({
     id: column.key,
@@ -193,8 +214,20 @@ function DayColumn({ column, hours, pxPerMin, height, selectedId, onOpen, now, g
     <div
       ref={setNodeRef}
       data-grid-column
-      className={cn('relative min-w-0 flex-1 border-l border-line-soft', isOver && 'bg-brand/[0.04]')}
+      className={cn(
+        'relative min-w-0 flex-1 border-l border-line-soft',
+        isOver && 'bg-brand/[0.04]',
+        onSlotClick && column.open && 'cursor-cell',
+      )}
       style={{ height }}
+      title={onSlotClick && column.open ? 'Click a free time to book it' : undefined}
+      onClick={(e) => {
+        // Only bare grid space: tiles and closed (hatched) time are children.
+        if (!onSlotClick || !column.open || e.target !== e.currentTarget) return
+        const minute = hours.start + e.nativeEvent.offsetY / pxPerMin
+        if (minute < column.open.start || minute >= column.open.end) return
+        onSlotClick(column.date, Math.floor(minute / slotIntervalMin) * slotIntervalMin, column.staffId)
+      }}
     >
       {closedBlocks.map((b, i) => (
         <div key={i} aria-hidden className={cn('absolute inset-x-0', HATCH)} style={{ top: b.top, height: b.height }} />

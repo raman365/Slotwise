@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import {
   addDays,
   addMinutes,
@@ -44,7 +44,7 @@ import { useNow } from '../hooks/useNow'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { usePersistentState } from '../hooks/usePersistentState'
 import { useBookingCheck } from '../hooks/useBookingCheck'
-import { fmt, formatDateRange, minutesOfDay, timeToMinutes, WEEK_OPTIONS, weekBounds, atMinutes } from '../lib/dates'
+import { fmt, formatDateRange, minutesOfDay, minutesToTime, timeToMinutes, WEEK_OPTIONS, weekBounds, atMinutes } from '../lib/dates'
 import { snapMinutes, visibleHours } from '../lib/calendarLayout'
 import { getWorkingWindow, isBlocking } from '../lib/scheduling'
 import { STATUS_META } from '../lib/status'
@@ -105,6 +105,7 @@ const collision: CollisionDetection = (args) => {
 
 export default function CalendarPage() {
   const db = useDb()
+  const navigate = useNavigate()
   const terms = useTerms()
   const { patientById, serviceById, staffById } = useLookups()
   const { mutate, patchLocal } = useData()
@@ -626,6 +627,12 @@ export default function CalendarPage() {
                   now={now}
                   ghost={ghost}
                   showStaffOnTiles={view === 'week'}
+                  slotIntervalMin={db.settings.slotIntervalMin}
+                  onSlotClick={(day, minutes, staffId) => {
+                    const q = new URLSearchParams({ date: fmt.iso(day), time: minutesToTime(minutes) })
+                    if (staffId) q.set('staff', staffId)
+                    navigate(`/appointments/new?${q}`)
+                  }}
                 />
               )}
             </div>

@@ -5,6 +5,7 @@
  */
 import type { Appointment, Database, ID, Patient, PatientNote, Service, Settings, Staff } from '../types'
 import { fmt } from '../lib/dates'
+import { findConflicts, isBlocking, toBookings } from '../lib/scheduling'
 import { databaseSchema, firstIssue } from './schema'
 import { DB_VERSION, generateSeed } from './seed'
 
@@ -190,6 +191,14 @@ export class LocalStorageRepository implements Repository {
 
   async createAppointment(input: NewAppointment): Promise<Appointment> {
     const db = await this.open()
+    // The screens only offer free times; this guards against two people taking the same slot.
+    if (isBlocking(input.status)) {
+      const [candidate] = toBookings([{ ...input, id: '', createdAt: '', updatedAt: '' }], db.services)
+      const others = toBookings(db.appointments.filter((a) => isBlocking(a.status)), db.services)
+      if (candidate && findConflicts(candidate, others).length > 0) {
+        throw new RepositoryError('That time has just been taken. Please choose another.')
+      }
+    }
     const at = this.stamp()
     const appointment: Appointment = { ...input, id: newId('apt'), createdAt: at, updatedAt: at }
     this.commit({ ...db, appointments: [...db.appointments, appointment] })

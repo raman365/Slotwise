@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { cn } from '../../lib/cn'
@@ -40,13 +40,22 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
     if (refocus) button.current?.focus()
   }
 
-  useLayoutEffect(() => {
-    if (!open || !button.current) return
+  const place = useCallback(() => {
+    if (!button.current) return
     const r = button.current.getBoundingClientRect()
+    if (r.bottom < 0 || r.top > window.innerHeight) {
+      setOpen(false)
+      setPos(null)
+      return
+    }
     const height = items.length * 36 + 12
     const up = r.bottom + height > window.innerHeight - 8 && r.top > height
     setPos({ top: up ? r.top - height - 4 : r.bottom + 4, right: window.innerWidth - r.right, up })
-  }, [open, items.length])
+  }, [items.length])
+
+  useLayoutEffect(() => {
+    if (open) place()
+  }, [open, place])
 
   const placed = pos !== null
   useEffect(() => {
@@ -55,7 +64,8 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
     const onPointer = (e: PointerEvent) => {
       if (!menu.current?.contains(e.target as Node) && !button.current?.contains(e.target as Node)) close(false)
     }
-    const onScroll = () => close(false)
+    // Follow the button when the page scrolls; close once it is off screen.
+    const onScroll = () => place()
     document.addEventListener('pointerdown', onPointer)
     window.addEventListener('scroll', onScroll, true)
     window.addEventListener('resize', onScroll)
@@ -64,7 +74,8 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
       window.removeEventListener('scroll', onScroll, true)
       window.removeEventListener('resize', onScroll)
     }
-  }, [open, placed])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, placed, place])
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const all = Array.from(menu.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
@@ -101,9 +112,9 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
           }
         }}
         className={cn(
-          'flex size-8 items-center justify-center rounded-lg text-muted hover:bg-panel-3 hover:text-ink [&_svg]:size-4',
-          open && 'bg-panel-3 text-ink',
-          triggerClassName,
+          'flex size-8 items-center justify-center rounded-lg [&_svg]:size-4',
+          // A custom trigger style replaces the default colours rather than fighting them.
+          triggerClassName ?? cn('text-muted hover:bg-panel-3 hover:text-ink', open && 'bg-panel-3 text-ink'),
         )}
       >
         {trigger}
