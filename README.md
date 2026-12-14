@@ -84,6 +84,22 @@ overlapping time including buffers, or the same patient booked elsewhere at the 
 Status flow: Pending, then Scheduled or Confirmed, then In Progress, then Completed. Cancelled and
 No Show are the exits. Utilisation is booked minutes divided by available working minutes.
 
+### Calendar
+
+The calendar grid is hand-built (`src/components/calendar`). Its state lives in the URL
+(`#/calendar?view=week&date=2026-12-14&appointment=apt_0041`), so views can be linked and
+bookmarked. Overlapping appointments are laid out side by side by `layoutColumn` in
+`src/lib/calendarLayout.ts`.
+
+- **Day view** shows one column per staff member; dragging sideways moves the appointment to
+  another person. **Week view** shows one column per day. **Month view** moves the date and keeps the time.
+- Drags snap to the slot interval. While dragging, the tile turns green or red and the reason
+  for a red drop is shown at the bottom of the screen. Every drop is checked with
+  `validateBooking`, the same rules as booking. A successful move can be undone from the toast.
+- Keyboard: focus a tile, press Enter to edit, or Space to pick it up, the arrow keys to move by one
+  slot or column, Space to drop and Escape to cancel.
+- Export downloads the appointments in the current view, with the current filters, as CSV.
+
 ## Swapping the data layer
 
 Everything goes through the `Repository` interface in `src/data/repo.ts`. To move to Supabase or a

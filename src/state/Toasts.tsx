@@ -4,17 +4,24 @@ import { cn } from '../lib/cn'
 
 type Tone = 'success' | 'error' | 'info'
 
-interface Toast {
+export interface ToastOptions {
+  /** One follow-up action, such as Undo. */
+  action?: { label: string; onClick: () => void }
+}
+
+interface Toast extends ToastOptions {
   id: number
   tone: Tone
   title: string
   description?: string
 }
 
+type Show = (title: string, description?: string, options?: ToastOptions) => void
+
 interface ToastApi {
-  success: (title: string, description?: string) => void
-  error: (title: string, description?: string) => void
-  info: (title: string, description?: string) => void
+  success: Show
+  error: Show
+  info: Show
 }
 
 const ToastContext = createContext<ToastApi | null>(null)
@@ -33,19 +40,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const dismiss = useCallback((id: number) => setToasts((list) => list.filter((t) => t.id !== id)), [])
 
   const push = useCallback(
-    (tone: Tone, title: string, description?: string) => {
+    (tone: Tone, title: string, description?: string, options?: ToastOptions) => {
       const id = nextId.current++
-      setToasts((list) => [...list.slice(-3), { id, tone, title, description }])
-      window.setTimeout(() => dismiss(id), tone === 'error' ? 7000 : 4000)
+      setToasts((list) => [...list.slice(-3), { id, tone, title, description, ...options }])
+      const life = tone === 'error' ? 7000 : options?.action ? 6500 : 4000
+      window.setTimeout(() => dismiss(id), life)
     },
     [dismiss],
   )
 
   const api = useMemo<ToastApi>(
     () => ({
-      success: (t, d) => push('success', t, d),
-      error: (t, d) => push('error', t, d),
-      info: (t, d) => push('info', t, d),
+      success: (t, d, o) => push('success', t, d, o),
+      error: (t, d, o) => push('error', t, d, o),
+      info: (t, d, o) => push('info', t, d, o),
     }),
     [push],
   )
@@ -71,6 +79,18 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <p className="font-semibold text-ink">{t.title}</p>
                 {t.description && <p className="mt-0.5 text-muted">{t.description}</p>}
               </div>
+              {t.action && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    t.action?.onClick()
+                    dismiss(t.id)
+                  }}
+                  className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-brand-soft hover:bg-panel-3 hover:text-ink"
+                >
+                  {t.action.label}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}

@@ -13,11 +13,12 @@ export function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, on
         onClose()
       }
     }
+    // Capture phase, so Escape closes only this popover and not the panel or dialog around it.
     document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKey, true)
     return () => {
       document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('keydown', onKey, true)
     }
   }, [ref, open, onClose])
 }

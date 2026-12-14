@@ -55,7 +55,7 @@ export function PageHeader({ title, subtitle, actions, toolbar }: PageHeaderProp
       </div>
       {(toolbar || actions) && (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          {toolbar && <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{toolbar}</div>}
+          {toolbar && <div className="flex min-w-0 grow flex-wrap items-center gap-2">{toolbar}</div>}
           {actions && <div className="ml-auto flex flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}

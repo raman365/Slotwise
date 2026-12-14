@@ -6,6 +6,7 @@ import { AppShell } from './components/layout/AppShell'
 import DashboardPage from './pages/Dashboard'
 import { Placeholder } from './pages/Placeholder'
 
+const CalendarPage = lazy(() => import('./pages/Calendar'))
 const NotFoundPage = lazy(() => import('./pages/NotFound'))
 const PublicBookingPage = lazy(() => import('./pages/PublicBooking'))
 
@@ -25,10 +26,7 @@ export default function App() {
             />
             <Route element={<AppShell />}>
               <Route index element={<DashboardPage />} />
-              <Route
-                path="calendar"
-                element={<Placeholder title="Appointments" note="Day, week and month calendar with drag to reschedule arrives in phase 2." />}
-              />
+              <Route path="calendar" element={<CalendarPage />} />
               <Route
                 path="appointments"
                 element={

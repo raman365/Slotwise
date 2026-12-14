@@ -246,7 +246,15 @@ const WEEKDAY_NAMES: Record<Weekday, string> = {
 /** Plain-language explanation of a BookingProblem, for toasts. */
 export function describeProblem(
   problem: BookingProblem,
-  names: { staff: string; service: string; describeBooking?: (b: Booking) => string },
+  names: {
+    /** Staff member's name, e.g. "Dr Amara Okafor". */
+    staff: string
+    service: string
+    /** Name of the person being booked, used for their own clashes. */
+    person?: string
+    /** Short description of another booking, e.g. "Harry Ward, Dental Check-Up". */
+    describeBooking?: (b: Booking) => string
+  },
 ): string {
   switch (problem.code) {
     case 'past':
@@ -260,15 +268,35 @@ export function describeProblem(
     case 'outside_hours':
       return `${names.staff} is only available ${fmt.timeRange(problem.window.start, problem.window.end)} that day.`
     case 'conflict': {
-      const other = names.describeBooking?.(problem.conflict.with)
-      const when = fmt.timeRange(problem.conflict.with.start, problem.conflict.with.end)
+      const other = problem.conflict.with
+      const detail = names.describeBooking ? ` (${names.describeBooking(other)})` : ''
+      const when = fmt.timeRange(other.start, other.end)
       if (problem.conflict.kind === 'patient') {
-        return `This person already has ${other ?? 'an appointment'} at ${when}.`
+        return `${names.person ?? 'This person'} already has an appointment at ${when}${detail}.`
       }
-      const buffer = problem.conflict.with.bufferMin
-        ? `, plus a ${problem.conflict.with.bufferMin} minute buffer`
-        : ''
-      return `${names.staff} is already booked at ${when}${buffer}${other ? ` (${other})` : ''}.`
+      return `${names.staff} is already booked at ${when}${detail}.`
     }
   }
+}
+
+/**
+ * Like describeProblem, but when two appointments only clash because of a
+ * buffer, says so: "needs 10 minutes between appointments".
+ */
+export function explainProblem(
+  problem: BookingProblem,
+  candidate: Booking,
+  names: Parameters<typeof describeProblem>[1],
+): string {
+  if (problem.code === 'conflict' && problem.conflict.kind === 'staff') {
+    const other = problem.conflict.with
+    const raw = overlaps(rawInterval(candidate), rawInterval(other))
+    if (!raw) {
+      const candidateFirst = toDate(candidate.end).getTime() <= toDate(other.start).getTime()
+      const buffer = candidateFirst ? (candidate.bufferMin ?? 0) : (other.bufferMin ?? 0)
+      const detail = names.describeBooking ? ` (${names.describeBooking(other)})` : ''
+      return `${names.staff} needs ${buffer} minutes between appointments and has another at ${fmt.timeRange(other.start, other.end)}${detail}.`
+    }
+  }
+  return describeProblem(problem, names)
 }
