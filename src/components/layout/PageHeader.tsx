@@ -36,7 +36,7 @@ export function PageHeader({ title, subtitle, actions, toolbar }: PageHeaderProp
           <Menu className="size-5" />
         </button>
         <div className="min-w-0 flex-1 pt-0.5">
-          <h1 className="truncate text-[22px] leading-tight font-bold tracking-[-0.02em] lg:text-[26px]">{title}</h1>
+          <h1 className="text-[22px] text-balance sm:truncate leading-tight font-bold tracking-[-0.02em] lg:text-[26px]">{title}</h1>
           {subtitle && <p className="mt-1 text-[13px] text-muted">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-1 sm:gap-2">

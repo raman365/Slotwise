@@ -103,3 +103,19 @@ export function greeting(now: Date = new Date()): string {
   if (h < 18) return 'Good afternoon'
   return 'Good evening'
 }
+
+/** "14/03/1988" (or 14-3-1988, 14.03.1988) to "1988-03-14"; null when not a real date. */
+export function parseUkDate(input: string): string | null {
+  const m = input.trim().match(/^(\d{1,2})[/.\-\s](\d{1,2})[/.\-\s](\d{4})$/)
+  if (!m) return null
+  const [day, month, year] = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const d = new Date(year, month - 1, day)
+  if (d.getFullYear() !== year || d.getMonth() !== month - 1 || d.getDate() !== day) return null
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+}
+
+/** "1988-03-14" to "14/03/1988" for editing. */
+export function formatUkDate(iso: string): string {
+  const [y, m, d] = iso.split('-')
+  return y && m && d ? `${d}/${m}/${y}` : ''
+}

@@ -48,3 +48,19 @@ export const ACTION_LABELS: Partial<Record<AppointmentStatus, string>> = {
   cancelled: 'Cancel appointment',
   no_show: 'Mark as no show',
 }
+
+/** How early someone can be checked in before their start time. */
+export const CHECK_IN_WINDOW_MIN = 60
+
+/**
+ * Next statuses that make sense right now: nobody can be checked in days
+ * ahead or marked as a no show before their appointment has started.
+ */
+export function nextStatusesAt(a: { status: AppointmentStatus; start: string }, now: Date = new Date()): AppointmentStatus[] {
+  const minutesUntil = (new Date(a.start).getTime() - now.getTime()) / 60_000
+  return NEXT_STATUSES[a.status].filter((s) => {
+    if (s === 'in_progress') return minutesUntil <= CHECK_IN_WINDOW_MIN
+    if (s === 'no_show') return minutesUntil <= 0
+    return true
+  })
+}

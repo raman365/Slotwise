@@ -9,7 +9,7 @@ import { useToast } from '../../state/Toasts'
 import { useBookingCheck } from '../../hooks/useBookingCheck'
 import { getAvailableSlots } from '../../lib/scheduling'
 import { atTime, fmt, toDate } from '../../lib/dates'
-import { isOpen, NEXT_STATUSES, STATUS_META } from '../../lib/status'
+import { isOpen, nextStatusesAt, STATUS_META } from '../../lib/status'
 import { cn } from '../../lib/cn'
 import { Avatar } from '../ui/Avatar'
 import { Button } from '../ui/Button'
@@ -120,7 +120,7 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
     if (timeOptions.length && !timeOptions.includes(time)) setTime(timeOptions[0] as string)
   }, [timeOptions, time])
 
-  const statusOptions: AppointmentStatus[] = [a.status, ...NEXT_STATUSES[a.status]]
+  const statusOptions: AppointmentStatus[] = [a.status, ...nextStatusesAt(a)]
   const end = service ? addMinutes(atTime(date, time), service.durationMin) : null
 
   const save = async () => {

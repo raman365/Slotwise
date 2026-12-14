@@ -77,7 +77,7 @@ export function Notifications() {
             {pending.slice(0, 5).map((a) => (
               <Link
                 key={a.id}
-                to={`/appointments?status=pending`}
+                to={`/appointments?status=pending&range=upcoming`}
                 onClick={() => setOpen(false)}
                 className="flex items-center gap-3 px-4 py-2 hover:bg-panel-3"
               >
@@ -96,7 +96,7 @@ export function Notifications() {
             ))}
             {pending.length > 5 && (
               <Link
-                to="/appointments?status=pending"
+                to="/appointments?status=pending&range=upcoming"
                 onClick={() => setOpen(false)}
                 className="block px-4 py-2.5 text-xs font-semibold text-brand-soft hover:text-ink"
               >

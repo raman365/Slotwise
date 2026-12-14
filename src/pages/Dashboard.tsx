@@ -195,7 +195,7 @@ function KpiRow({ now }: { now: Date }) {
         label="Online requests"
         value={k.pending.length}
         foot={k.pending.length ? 'Waiting for approval' : 'All caught up'}
-        to="/appointments?status=pending"
+        to="/appointments?status=pending&range=upcoming"
       />
       <StatCard
         icon={<Gauge />}
@@ -362,7 +362,7 @@ function ApprovalQueue({ now }: { now: Date }) {
         subtitle="Online bookings to confirm or decline"
         actions={
           pending.length > 3 && (
-            <ButtonLink to="/appointments?status=pending" size="sm" variant="ghost">
+            <ButtonLink to="/appointments?status=pending&range=upcoming" size="sm" variant="ghost">
               View all {pending.length}
             </ButtonLink>
           )
