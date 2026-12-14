@@ -36,6 +36,25 @@ anything, your data is kept.
 Vite, React 19, TypeScript (strict), React Router (`HashRouter`), Tailwind CSS v4, Zod,
 date-fns, Recharts, dnd-kit, lucide-react. The calendar grid is hand-built.
 
+## Screens
+
+| Route | Screen |
+| ----- | ------ |
+| `#/` | Dashboard: today's schedule, KPIs, online requests to approve, who is working, coming up |
+| `#/calendar` | Day, week and month calendar with staff filter, drag to reschedule and an edit panel |
+| `#/appointments` | Appointment Management: search, filters, sortable columns, bulk Confirm and Cancel, CSV export |
+| `#/appointments/new` | Book an Appointment: four-step wizard (Service, Doctor, Date & Time, Confirm) |
+| `#/patients/:id` | Patients (or Clients): searchable list and record with Overview, Appointments, Notes and Files |
+| `#/staff` | Staff: working hours per weekday, services offered, this week's utilisation |
+| `#/services` | Services: duration, buffer, colour, icon and who can deliver each one |
+| `#/reports` | Reports & Analytics: totals with change against the previous period, volume, rates, utilisation |
+| `#/settings` | Business details, opening hours, slot interval, default buffer, terminology, data tools |
+| `#/book` | Public online booking page, no sidebar. Requests arrive as Pending |
+
+Filters on the Appointments and Reports screens live in the URL, so a filtered view can be
+bookmarked or shared. The booking wizard accepts `?service=`, `?staff=`, `?date=yyyy-MM-dd`,
+`?time=HH:mm` and `?patient=`; clicking free time in the calendar uses these to start a booking.
+
 ## Architecture
 
 ```
@@ -49,6 +68,10 @@ src/
   lib/
     scheduling.ts       Pure rules: available slots, conflicts, booking validation
     reports.ts          Pure report maths: totals, period comparison, utilisation, volume
+    booking.ts          Booking wizard helpers: "Any available", day availability, matching people
+    appointmentQuery.ts Search, filter, sort and paging for the appointments table
+    ranges.ts           Named date ranges ("Last 14 days", "This month") shared by filters
+    staff.ts            Weekly hours, appointments left outside new hours
     status.ts           Appointment status labels and allowed transitions
     dates.ts            en-GB formatting, Monday week start, 24-hour time helpers
   state/
@@ -56,7 +79,10 @@ src/
     Toasts.tsx          Toast notifications
   components/
     layout/             App shell: sidebar, page header, search, notifications
-    ui/                 Buttons, panels, pills, dialogs and other primitives
+    ui/                 Buttons, panels, pills, dialogs, menus, tabs and other primitives
+    calendar/           Time grid, month grid, mini calendar, edit panel
+    booking/            Booking wizard and stepper
+    patients/ staff/ services/   Forms for each record type
   pages/                One file per screen
 ```
 
@@ -82,7 +108,34 @@ Principles:
 overlapping time including buffers, or the same patient booked elsewhere at the same time.
 
 Status flow: Pending, then Scheduled or Confirmed, then In Progress, then Completed. Cancelled and
-No Show are the exits. Utilisation is booked minutes divided by available working minutes.
+No Show are the exits. Check in is only offered from an hour before the start, and No Show only once
+the appointment has started. Only a cancellation frees a slot; a no show still held the time.
+
+The repository also refuses a new booking that clashes, as a backend would, in case two people
+take the same slot at once.
+
+### Booking
+
+The wizard only ever lists times returned by `getAvailableSlots`, so every option is genuinely free,
+buffers included. "Any available" merges the free times of everyone who offers the service and gives
+the slot to whoever has the fewest booked minutes that day. The time is checked again on submit.
+Online bookings (`#/book`) are created as Pending with source `online`, and someone who already has
+a record is matched by email and date of birth instead of being duplicated.
+
+### Reports
+
+All numbers are computed from the appointments in `src/lib/reports.ts`; nothing is hard-coded.
+
+- **Totals**: appointments starting in the range, by status. Each is compared with the period of the
+  same length just before it. When that earlier period reaches back before the first appointment on
+  record, the screen says so instead of showing a misleading change.
+- **Cancellation rate**: cancelled divided by total, change shown in percentage points.
+- **Utilisation**: booked minutes (not cancelled) divided by available minutes, where available
+  minutes are each active person's working hours narrowed to the opening hours.
+- **Volume** can be grouped by day, week (Monday start) or month, and has a table view.
+
+The demo data follows the brief (about 180 appointments over nine weeks for five people), so
+utilisation is low, around 10%. It reflects the data, not a fixed number.
 
 ### Calendar
 
@@ -99,6 +152,23 @@ bookmarked. Overlapping appointments are laid out side by side by `layoutColumn`
 - Keyboard: focus a tile, press Enter to edit, or Space to pick it up, the arrow keys to move by one
   slot or column, Space to drop and Escape to cancel.
 - Export downloads the appointments in the current view, with the current filters, as CSV.
+
+## Tests
+
+`npm run test` runs Vitest in Node with the time zone fixed to Europe/London. Covered:
+
+- slot generation: working hours, opening hours, buffers, slot interval, past times, days off,
+  rescheduling an appointment, and the October clock change (`src/lib/scheduling.test.ts`);
+- conflict detection: touching appointments, buffers, staff and patient clashes (`scheduling.test.ts`);
+- utilisation and report totals, period comparison and volume buckets (`src/lib/reports.test.ts`);
+- status rules, booking helpers, staff hours, table querying, form validation, CSV and the seed.
+
+## Settings and your data
+
+Settings covers the business name, opening hours, slot interval (default 15 minutes), the default
+buffer for new services and the Patients or Clients wording, which every screen follows. The data
+section exports everything as JSON, imports an export (validated with Zod, nothing changes if it is
+invalid) and resets to fresh demo data.
 
 ## Swapping the data layer
 

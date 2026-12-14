@@ -61,7 +61,7 @@ export default function StaffPage() {
           />
         </div>
       ) : (
-        <ul className="grid gap-4 xl:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2 [&>li]:min-w-0">
           {sorted.map((s) => (
             <li key={s.id}>
               <StaffCard staff={s} onEdit={() => setForm({ open: true, staff: s })} />
@@ -131,9 +131,9 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
           </div>
           <p className="text-xs text-muted">{staff.role}</p>
           <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-body">
-            <a href={`mailto:${staff.email}`} className="inline-flex items-center gap-1.5 hover:text-brand-soft">
-              <Mail className="size-3.5 text-faint" aria-hidden />
-              {staff.email}
+            <a href={`mailto:${staff.email}`} className="inline-flex min-w-0 max-w-full items-center gap-1.5 hover:text-brand-soft">
+              <Mail className="size-3.5 shrink-0 text-faint" aria-hidden />
+              <span className="truncate">{staff.email}</span>
             </a>
             {staff.phone && (
               <span className="inline-flex items-center gap-1.5">

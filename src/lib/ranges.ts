@@ -14,6 +14,7 @@ export type RangePreset =
   | 'this_month'
   | 'last_month'
   | 'last_7'
+  | 'last_14'
   | 'last_30'
   | 'last_90'
   | 'all'
@@ -27,6 +28,7 @@ export const PRESET_LABELS: Record<RangePreset, string> = {
   this_month: 'This month',
   last_month: 'Last month',
   last_7: 'Last 7 days',
+  last_14: 'Last 14 days',
   last_30: 'Last 30 days',
   last_90: 'Last 90 days',
   all: 'All dates',
@@ -58,6 +60,8 @@ export function presetRange(preset: Exclude<RangePreset, 'custom'>, now: Date): 
     }
     case 'last_7':
       return { start: startOfDay(subDays(now, 6)), end: endOfDay(now) }
+    case 'last_14':
+      return { start: startOfDay(subDays(now, 13)), end: endOfDay(now) }
     case 'last_30':
       return { start: startOfDay(subDays(now, 29)), end: endOfDay(now) }
     case 'last_90':

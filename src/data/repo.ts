@@ -6,7 +6,7 @@
 import type { Appointment, Database, ID, Patient, PatientNote, Service, Settings, Staff } from '../types'
 import { fmt } from '../lib/dates'
 import { findConflicts, isBlocking, toBookings } from '../lib/scheduling'
-import { databaseSchema, firstIssue } from './schema'
+import { databaseSchema, firstIssue, settingsSchema } from './schema'
 import { DB_VERSION, generateSeed } from './seed'
 
 export type NewAppointment = Omit<Appointment, 'id' | 'createdAt' | 'updatedAt'>
@@ -354,7 +354,9 @@ export class LocalStorageRepository implements Repository {
 
   async updateSettings(patch: Partial<Settings>): Promise<Settings> {
     const db = await this.open()
-    const settings = { ...db.settings, ...patch }
+    const parsed = settingsSchema.safeParse({ ...db.settings, ...patch })
+    if (!parsed.success) throw new RepositoryError(firstIssue(parsed.error))
+    const settings = parsed.data as Settings
     this.commit({ ...db, settings })
     return clone(settings)
   }

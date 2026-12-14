@@ -4,7 +4,6 @@ import { DataProvider } from './state/DataContext'
 import { ToastProvider } from './state/Toasts'
 import { AppShell } from './components/layout/AppShell'
 import DashboardPage from './pages/Dashboard'
-import { Placeholder } from './pages/Placeholder'
 
 const CalendarPage = lazy(() => import('./pages/Calendar'))
 const AppointmentsPage = lazy(() => import('./pages/Appointments'))
@@ -12,6 +11,8 @@ const PatientsPage = lazy(() => import('./pages/Patients'))
 const BookAppointmentPage = lazy(() => import('./pages/BookAppointment'))
 const StaffPage = lazy(() => import('./pages/Staff'))
 const ServicesPage = lazy(() => import('./pages/Services'))
+const ReportsPage = lazy(() => import('./pages/Reports'))
+const SettingsPage = lazy(() => import('./pages/Settings'))
 const NotFoundPage = lazy(() => import('./pages/NotFound'))
 const PublicBookingPage = lazy(() => import('./pages/PublicBooking'))
 
@@ -37,8 +38,8 @@ export default function App() {
               <Route path="patients/:patientId?" element={<PatientsPage />} />
               <Route path="staff" element={<StaffPage />} />
               <Route path="services" element={<ServicesPage />} />
-              <Route path="reports" element={<Placeholder title="Reports & Analytics" note="Reports arrive in phase 5." />} />
-              <Route path="settings" element={<Placeholder title="Settings" note="Settings arrive in phase 5." />} />
+              <Route path="reports" element={<ReportsPage />} />
+              <Route path="settings" element={<SettingsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

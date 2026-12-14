@@ -221,3 +221,29 @@ export function utilisationByStaff(
 export function lastNDays(days: number, today: Date = new Date()): DateRange {
   return dayRange(addDays(today, -(days - 1)), today)
 }
+
+/** Appointments per service in the range (cancelled excluded), most booked first. */
+export function serviceMix(
+  appointments: Appointment[],
+  services: { id: string; name: string }[],
+  range: DateRange,
+): { id: string; name: string; count: number }[] {
+  const counts = new Map<string, number>()
+  for (const a of appointments) {
+    if (!isBlocking(a.status) || !inRange(a, range)) continue
+    counts.set(a.serviceId, (counts.get(a.serviceId) ?? 0) + 1)
+  }
+  return services
+    .map((s) => ({ id: s.id, name: s.name, count: counts.get(s.id) ?? 0 }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+/**
+ * True when the range starts before the earliest appointment on record, so
+ * any comparison with it would be measuring missing data, not a real change.
+ */
+export function startsBeforeData(range: DateRange, appointments: Pick<Appointment, 'start'>[]): boolean {
+  if (appointments.length === 0) return true
+  const first = Math.min(...appointments.map((a) => new Date(a.start).getTime()))
+  return range.start.getTime() < startOfDay(new Date(first)).getTime()
+}
