@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - claude/slotwise-booking-app-909sg5
   workflow_dispatch:
 
 permissions:
