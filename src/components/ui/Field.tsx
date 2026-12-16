@@ -17,11 +17,11 @@ export function Field({ label, htmlFor, error, hint, children, className, option
     <div className={className}>
       <label htmlFor={htmlFor} className="label">
         {label}
-        {optional && <span className="ml-1 font-normal text-faint">(optional)</span>}
+        {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
       </label>
       {children}
       {hint && !error && (
-        <p id={`${htmlFor}-hint`} className="mt-1 text-xs text-faint">
+        <p id={`${htmlFor}-hint`} className="mt-1 text-xs text-muted">
           {hint}
         </p>
       )}

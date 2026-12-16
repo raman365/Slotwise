@@ -42,7 +42,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="px-5 pb-4 text-body">{children}</div>
+      <div className="px-5 pb-4 text-ink">{children}</div>
     </Dialog>
   )
 }

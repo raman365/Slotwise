@@ -35,7 +35,7 @@ export function WeekHoursEditor({
 
   return (
     <div>
-      <ul className="divide-y divide-line-soft/70 rounded-xl border border-line-soft">
+      <ul className="divide-y divide-line-soft/70 rounded-lg border border-line-soft">
         {WEEKDAYS.map((d) => {
           const h = value[d]
           const name = DAY_NAMES[d - 1] as string
@@ -49,7 +49,7 @@ export function WeekHoursEditor({
                     onChange={(e) => set(d, e.target.checked ? { ...defaultDay } : null)}
                     aria-label={`${onLabel} on ${name}`}
                   />
-                  <span className={cn('text-[13px]', h ? 'font-semibold text-ink' : 'text-muted')}>{name}</span>
+                  <span className={cn('text-[13px]', h ? 'font-medium text-ink' : 'text-muted')}>{name}</span>
                 </label>
                 {h ? (
                   <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ export function WeekHoursEditor({
                         <option key={t}>{t}</option>
                       ))}
                     </Select>
-                    <span className="text-xs text-faint">to</span>
+                    <span className="text-xs text-muted">to</span>
                     <Select
                       aria-label={`${name} finish`}
                       value={h.end}
@@ -80,7 +80,7 @@ export function WeekHoursEditor({
                     </Select>
                   </div>
                 ) : (
-                  <span className="text-xs text-faint">{onLabel === 'Open' ? 'Closed' : 'Day off'}</span>
+                  <span className="text-xs text-muted">{onLabel === 'Open' ? 'Closed' : 'Day off'}</span>
                 )}
               </div>
               {err && (

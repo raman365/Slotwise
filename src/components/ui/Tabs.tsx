@@ -52,13 +52,13 @@ export function Tabs<T extends string>({ value, onChange, tabs, label, idPrefix,
             onClick={() => onChange(t.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              '-mb-px flex items-center gap-1.5 border-b-2 pt-1 pb-2.5 text-[13px] font-semibold transition-colors',
-              active ? 'border-brand-soft text-ink' : 'border-transparent text-muted hover:text-ink',
+              '-mb-px flex items-center gap-1.5 border-b-2 pt-1 pb-2.5 text-[13px] font-medium transition-colors',
+              active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink',
             )}
           >
             {t.label}
             {t.count !== undefined && (
-              <span className={cn('rounded-full px-1.5 text-[11px] leading-[18px]', active ? 'bg-brand text-white' : 'bg-panel-3 text-muted')}>
+              <span className={cn('rounded-full px-1.5 text-[11px] leading-[18px]', active ? 'bg-surface-3 text-ink' : 'bg-surface-2 text-muted')}>
                 {t.count}
               </span>
             )}

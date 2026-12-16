@@ -89,7 +89,7 @@ export function DateRangeFilter({ value, onChange, presets, now, align = 'left',
           role="dialog"
           aria-label="Choose a date range"
           className={cn(
-            'absolute z-40 mt-1.5 flex w-[min(30rem,calc(100vw-2rem))] animate-pop-in flex-col gap-3 rounded-xl border border-line bg-panel-2 p-3 shadow-[var(--shadow-pop)] sm:flex-row',
+            'absolute z-40 mt-1.5 flex w-[min(30rem,calc(100vw-2rem))] animate-pop-in flex-col gap-3 rounded-lg border border-line bg-surface p-3 shadow-[var(--shadow-pop)] sm:flex-row',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >
@@ -104,18 +104,18 @@ export function DateRangeFilter({ value, onChange, presets, now, align = 'left',
                     aria-pressed={active}
                     className={cn(
                       'flex h-8 w-full items-center justify-between gap-2 rounded-lg px-2.5 text-left text-[13px]',
-                      active ? 'bg-brand/20 font-semibold text-ink' : 'text-body hover:bg-panel-3 hover:text-ink',
+                      active ? 'bg-surface-3 font-medium text-ink' : 'text-ink hover:bg-surface-2',
                     )}
                   >
                     {PRESET_LABELS[p]}
-                    {active && <Check className="size-3.5 text-brand-soft" aria-hidden />}
+                    {active && <Check className="size-3.5 text-ink" aria-hidden />}
                   </button>
                 </li>
               )
             })}
           </ul>
           <div className="flex flex-1 flex-col gap-2.5 border-line-soft pt-3 max-sm:border-t sm:border-l sm:pt-0 sm:pl-3">
-            <p className="text-xs font-semibold text-muted">Custom range</p>
+            <p className="text-xs font-medium text-muted">Custom range</p>
             <div>
               <label className="label" htmlFor="range-from">
                 From

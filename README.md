@@ -4,7 +4,7 @@ Appointment booking and scheduling for clinics and other appointment-based busin
 Front end only: data lives in the browser (localStorage) behind an async repository layer,
 so it can move to Supabase or an API without touching the screens.
 
-![Design reference](docs/design-reference.png)
+![Slotwise dashboard](docs/screenshot-dashboard.png)
 
 ## Setup
 
@@ -92,7 +92,8 @@ Principles:
   `mutate((repo) => repo.updateAppointment(...))`, which reloads the dataset afterwards.
 - **Business rules are pure functions** in `src/lib`, with no React or storage imports,
   so they are unit tested directly and could run on a server unchanged.
-- **Design tokens** live in `src/index.css` under `@theme` (colours, radii, shadows).
+- **Design tokens** live in `src/index.css` under `@theme` (colours, radii, the one shadow).
+  Components use the tokens only, never hex values. See [Design](#design).
 
 ### Scheduling rules
 
@@ -152,6 +153,24 @@ bookmarked. Overlapping appointments are laid out side by side by `layoutColumn`
 - Keyboard: focus a tile, press Enter to edit, or Space to pick it up, the arrow keys to move by one
   slot or column, Space to drop and Escape to cancel.
 - Export downloads the appointments in the current view, with the current filters, as CSV.
+
+## Design
+
+A calm, light interface for people who use it all day. All colours are tokens in `src/index.css`.
+
+- **Surfaces:** page `#F7F7F5`, white panels with a 1px `#E4E4E0` border, 8px corners on panels
+  and 6px on buttons and inputs. No gradients or glows; only dialogs, menus and toasts have a
+  soft neutral shadow.
+- **Text:** `#1C1C1A` for main text and `#6B6B66` for secondary text, both above 4.5:1 on
+  every surface. Figtree at regular and medium weights, semibold for headings, with tabular
+  figures throughout so times and counts line up.
+- **One accent**, teal `#0F766E` (hover `#115E59`), used only for primary buttons, links, the
+  active nav item and the calendar's current-time line, plus the single data series in charts.
+  Selection and focus use the main text colour instead.
+- **Status colours** appear only in status badges: dark text on a 10% tint of the same colour.
+- **Services** keep their saved colour names (`mint`, `lavender`, ...), which map to six muted
+  tones shown as a 3px stripe on calendar tiles and service cards
+  (`src/components/ui/serviceColor.ts`).
 
 ## Tests
 

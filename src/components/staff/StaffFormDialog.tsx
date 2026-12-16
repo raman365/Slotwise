@@ -145,10 +145,10 @@ export function StaffFormDialog({ open, staff, onClose }: StaffFormDialogProps) 
           </Field>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line-soft p-3">
+        <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line-soft p-3">
           <Checkbox checked={active} onChange={(e) => setActive(e.target.checked)} className="mt-0.5" />
           <span>
-            <span className="block font-semibold text-ink">Taking bookings</span>
+            <span className="block font-medium text-ink">Taking bookings</span>
             <span className="block text-xs text-muted">Turn off for leave or when someone moves on. Their history is kept.</span>
           </span>
         </label>
@@ -166,7 +166,7 @@ export function StaffFormDialog({ open, staff, onClose }: StaffFormDialogProps) 
                   }}
                 />
                 <ServiceIcon icon={s.icon} className="size-4 text-muted" />
-                <span className="text-[13px] text-body">{s.name}</span>
+                <span className="text-[13px] text-ink">{s.name}</span>
               </label>
             ))}
           </div>
@@ -180,12 +180,12 @@ export function StaffFormDialog({ open, staff, onClose }: StaffFormDialogProps) 
         <fieldset>
           <legend className="label">Working hours</legend>
           <WeekHoursEditor value={hours} onChange={setHours} errors={hourErrors} onLabel="Works" idPrefix="sf-hours" />
-          <p className="mt-1 text-xs text-faint">Bookings are also limited to the clinic opening hours in Settings.</p>
+          <p className="mt-1 text-xs text-muted">Bookings are also limited to the clinic opening hours in Settings.</p>
           {stranded.length > 0 && (
-            <div role="status" className="mt-3 flex gap-2.5 rounded-xl border border-st-pending/50 bg-st-pending/10 p-3 text-xs text-body">
+            <div role="status" className="mt-3 flex gap-2.5 rounded-lg border border-st-pending/50 bg-st-pending/10 p-3 text-xs text-ink">
               <AlertTriangle className="size-4 shrink-0 text-st-pending" aria-hidden />
               <div>
-                <p className="font-semibold text-ink">
+                <p className="font-medium text-ink">
                   {stranded.length} upcoming {stranded.length === 1 ? 'appointment falls' : 'appointments fall'} outside these hours
                 </p>
                 <p className="mt-0.5">

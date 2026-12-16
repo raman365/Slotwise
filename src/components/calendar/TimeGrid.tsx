@@ -43,8 +43,8 @@ interface TimeGridProps {
   slotIntervalMin?: number
 }
 
-const HATCH =
-  'bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.035)_0_6px,transparent_6px_12px)] bg-night-2/40'
+/** Outside working hours. */
+const CLOSED = 'bg-sunken'
 
 export function TimeGrid({
   columns,
@@ -71,14 +71,14 @@ export function TimeGrid({
     <div className="overflow-x-auto">
       <div style={{ minWidth: 56 + columns.length * minColumnWidth }}>
         {/* Column headers */}
-        <div className="sticky top-0 z-20 flex border-b border-line-soft bg-panel/95 backdrop-blur">
-          <div className="sticky left-0 z-10 w-14 shrink-0 bg-panel/95" />
+        <div className="sticky top-0 z-20 flex border-b border-line-soft bg-surface">
+          <div className="sticky left-0 z-10 w-14 shrink-0 bg-surface" />
           {columns.map((c) => (
             <div
               key={c.key}
               className={cn(
                 'min-w-0 flex-1 border-l border-line-soft px-2 py-2.5 text-center',
-                c.isToday && 'bg-brand/8',
+                c.isToday && 'bg-surface-2',
               )}
             >
               {c.header}
@@ -89,11 +89,11 @@ export function TimeGrid({
         {/* Body */}
         <div className="relative flex" style={{ height: totalHeight + 16 }}>
           {/* Time gutter */}
-          <div className="sticky left-0 z-10 w-14 shrink-0 bg-panel" aria-hidden>
+          <div className="sticky left-0 z-10 w-14 shrink-0 bg-surface" aria-hidden>
             {hourMarks.map((m) => (
               <span
                 key={m}
-                className="absolute right-2 -translate-y-1/2 text-[11px] font-medium text-faint"
+                className="absolute right-2 -translate-y-1/2 text-[11px] font-medium text-muted"
                 style={{ top: 8 + (m - hours.start) * pxPerMin }}
               >
                 {minutesToTime(m)}
@@ -101,7 +101,7 @@ export function TimeGrid({
             ))}
             {showNow && (
               <span
-                className="absolute right-1 z-10 -translate-y-1/2 rounded-md bg-brand px-1 py-px text-[10.5px] font-semibold text-white"
+                className="absolute right-1 z-10 -translate-y-1/2 rounded bg-accent px-1 py-px text-[10.5px] font-medium text-white"
                 style={{ top: 8 + nowTop }}
               >
                 {fmt.time(now)}
@@ -111,16 +111,13 @@ export function TimeGrid({
 
           <div className="relative flex min-w-0 flex-1 pt-2">
             {/* Hour and half-hour lines */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-2"
-              style={{
-                height: totalHeight,
-                backgroundImage:
-                  'linear-gradient(to bottom, var(--color-line-soft) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px)',
-                backgroundSize: `100% ${hourPx}px, 100% ${hourPx / 2}px`,
-              }}
-            />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-2" style={{ height: totalHeight }}>
+              {hourMarks.map((m) => (
+                <div key={m} className="absolute inset-x-0 border-t border-line" style={{ top: (m - hours.start) * pxPerMin }}>
+                  {m < hours.end && <div className="border-t border-line-soft" style={{ marginTop: hourPx / 2 - 1 }} />}
+                </div>
+              ))}
+            </div>
 
             {columns.map((c) => (
               <DayColumn
@@ -141,15 +138,15 @@ export function TimeGrid({
 
             {showNow && (
               <div aria-hidden className="pointer-events-none absolute inset-x-0 z-[15]" style={{ top: 8 + nowTop }}>
-                <div className="border-t border-dashed border-brand-soft/60" />
+                <div className="border-t border-accent/40" />
                 <div
-                  className="absolute -top-px h-0.5 bg-brand-soft"
+                  className="absolute -top-px h-0.5 bg-accent"
                   style={{
                     left: `${(todayIndex / columns.length) * 100}%`,
                     width: `${100 / columns.length}%`,
                   }}
                 >
-                  <span className="absolute -top-[3px] -left-1 size-2 rounded-full bg-brand-soft shadow-[0_0_10px_2px_rgb(178_157_255/0.6)]" />
+                  <span className="absolute -top-[3px] -left-1 size-2 rounded-full bg-accent" />
                 </div>
               </div>
             )}
@@ -216,13 +213,13 @@ function DayColumn({
       data-grid-column
       className={cn(
         'relative min-w-0 flex-1 border-l border-line-soft',
-        isOver && 'bg-brand/[0.04]',
+        isOver && 'bg-surface-2',
         onSlotClick && column.open && 'cursor-cell',
       )}
       style={{ height }}
       title={onSlotClick && column.open ? 'Click a free time to book it' : undefined}
       onClick={(e) => {
-        // Only bare grid space: tiles and closed (hatched) time are children.
+        // Only bare grid space: tiles and closed time are children.
         if (!onSlotClick || !column.open || e.target !== e.currentTarget) return
         const minute = hours.start + e.nativeEvent.offsetY / pxPerMin
         if (minute < column.open.start || minute >= column.open.end) return
@@ -230,7 +227,7 @@ function DayColumn({
       }}
     >
       {closedBlocks.map((b, i) => (
-        <div key={i} aria-hidden className={cn('absolute inset-x-0', HATCH)} style={{ top: b.top, height: b.height }} />
+        <div key={i} aria-hidden className={cn('absolute inset-x-0', CLOSED)} style={{ top: b.top, height: b.height }} />
       ))}
 
       {placed.map(({ item, lane, lanes }) => {
@@ -264,7 +261,7 @@ function DayColumn({
         <div
           aria-hidden
           className={cn(
-            'pointer-events-none absolute inset-x-1 z-30 flex items-start rounded-[7px] border-2 border-dashed px-1.5 py-0.5 text-[10.5px] font-semibold',
+            'pointer-events-none absolute inset-x-1 z-30 flex items-start rounded-[5px] border-2 border-dashed px-1.5 py-0.5 text-[10.5px] font-medium',
             ghost.ok ? 'border-good bg-good/10 text-good' : 'border-bad bg-bad/10 text-bad',
           )}
           style={{

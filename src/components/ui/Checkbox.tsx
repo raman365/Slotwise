@@ -22,9 +22,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         ref={inner}
         type="checkbox"
         className={cn(
-          'peer size-[18px] cursor-pointer appearance-none rounded-[5px] border border-line-strong bg-night-2 transition-colors',
-          'hover:border-brand-soft checked:border-brand checked:bg-brand indeterminate:border-brand indeterminate:bg-brand',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-soft disabled:cursor-not-allowed disabled:opacity-50',
+          'peer size-[18px] cursor-pointer appearance-none rounded-[4px] border border-line-strong bg-surface transition-colors',
+          'hover:border-ink checked:border-ink checked:bg-ink indeterminate:border-ink indeterminate:bg-ink',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed disabled:opacity-50',
         )}
         {...rest}
       />

@@ -43,7 +43,7 @@ export function DatePicker({ value, onChange, isDisabled, disabled, id, classNam
         <div
           role="dialog"
           aria-label="Choose a date"
-          className="absolute left-0 z-30 mt-1.5 w-[17rem] animate-pop-in rounded-xl border border-line bg-panel-2 p-3 shadow-[var(--shadow-pop)]"
+          className="absolute left-0 z-30 mt-1.5 w-[17rem] animate-pop-in rounded-lg border border-line bg-surface p-3 shadow-[var(--shadow-pop)]"
         >
           <MiniCalendar
             value={value}

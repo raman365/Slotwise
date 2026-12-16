@@ -6,7 +6,8 @@ import { useLookups } from '../../state/DataContext'
 import { fmt } from '../../lib/dates'
 import { isOpen } from '../../lib/status'
 import { cn } from '../../lib/cn'
-import { TILE_BG, tileLabel } from './AppointmentTile'
+import { tileLabel } from './AppointmentTile'
+import { SERVICE_STRIPE } from '../ui/serviceColor'
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const MAX_CHIPS = 3
@@ -76,7 +77,7 @@ function MonthCell({ day, inMonth, appointments, selectedId, onOpen, onShowDay, 
       data-month-cell
       className={cn(
         'relative min-h-[112px] border-r border-b border-line-soft p-1.5 [&:nth-child(7n)]:border-r-0',
-        !inMonth && 'bg-night-2/40',
+        !inMonth && 'bg-sunken',
         ghost && (ghost.ok ? 'bg-good/10 ring-2 ring-good ring-inset' : 'bg-bad/10 ring-2 ring-bad ring-inset'),
       )}
     >
@@ -85,8 +86,8 @@ function MonthCell({ day, inMonth, appointments, selectedId, onOpen, onShowDay, 
         onClick={() => onShowDay(day)}
         aria-label={`Show ${fmt.dayFull(day)} in day view, ${appointments.length} appointments`}
         className={cn(
-          'mb-1 flex size-6 items-center justify-center rounded-full text-xs font-semibold hover:bg-panel-3',
-          today ? 'bg-brand text-white hover:bg-brand-hover' : inMonth ? 'text-ink' : 'text-faint',
+          'mb-1 flex size-6 items-center justify-center rounded-full text-xs font-medium hover:bg-surface-2',
+          today ? 'bg-ink text-white hover:bg-ink/85' : inMonth ? 'text-ink' : 'text-muted',
         )}
       >
         {day.getDate()}
@@ -102,7 +103,7 @@ function MonthCell({ day, inMonth, appointments, selectedId, onOpen, onShowDay, 
         <button
           type="button"
           onClick={() => onShowDay(day)}
-          className="mt-1 rounded px-1 text-[11px] font-semibold text-brand-soft hover:text-ink"
+          className="mt-1 rounded px-1 text-[11px] font-medium text-accent hover:text-accent-hover hover:underline"
         >
           {extra} more
         </button>
@@ -143,10 +144,12 @@ function MonthChip({ appointment: a, selected, onOpen }: { appointment: Appointm
       aria-label={tileLabel({ appointment: a, patient, service, staff: staffById.get(a.staffId) })}
       aria-pressed={selected}
       className={cn(
-        'flex h-[22px] items-center gap-1 overflow-hidden rounded-md px-1.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-white',
-        selected ? 'bg-electric text-white' : cn(TILE_BG[service?.color ?? 'lavender'], 'text-tile-ink'),
-        (a.status === 'cancelled' || a.status === 'no_show') && !selected && 'opacity-55',
+        'flex h-[22px] items-center gap-1 overflow-hidden rounded border border-l-[3px] border-line px-1.5 text-[11px] font-medium text-ink focus-visible:outline-2 focus-visible:outline-ink',
+        SERVICE_STRIPE[service?.color ?? 'lavender'],
+        selected ? 'bg-surface-2 ring-2 ring-ink' : 'bg-surface',
+        (a.status === 'cancelled' || a.status === 'no_show') && 'bg-surface-2 text-muted',
         a.status === 'cancelled' && 'line-through',
+        a.status === 'pending' && !selected && 'border-dashed border-line-strong',
         draggable ? 'cursor-grab' : 'cursor-pointer',
         isDragging && 'opacity-35',
       )}

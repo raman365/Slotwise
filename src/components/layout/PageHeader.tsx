@@ -30,20 +30,20 @@ export function PageHeader({ title, subtitle, actions, toolbar }: PageHeaderProp
         <button
           type="button"
           onClick={openNav}
-          className="-ml-1 rounded-lg p-2 text-muted hover:bg-panel-2 hover:text-ink lg:hidden"
+          className="-ml-1 rounded-md p-2 text-muted hover:bg-surface-2 hover:text-ink lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="size-5" />
         </button>
         <div className="min-w-0 flex-1 pt-0.5">
-          <h1 className="text-[22px] text-balance sm:truncate leading-tight font-bold tracking-[-0.02em] lg:text-[26px]">{title}</h1>
+          <h1 className="text-xl leading-tight font-semibold tracking-[-0.01em] text-balance sm:truncate lg:text-[22px]">{title}</h1>
           {subtitle && <p className="mt-1 text-[13px] text-muted">{subtitle}</p>}
         </div>
         <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={openSearch}
-            className="flex size-9 items-center justify-center rounded-full text-body hover:bg-panel-2 hover:text-ink"
+            className="flex size-9 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
             aria-label="Search (press /)"
             title="Search (press /)"
           >

@@ -46,6 +46,7 @@ import { Segmented } from '../ui/Segmented'
 import { Select } from '../ui/Select'
 import { Field, fieldAria, Input, Textarea } from '../ui/Field'
 import { StatusPill } from '../ui/StatusPill'
+import { SERVICE_STRIPE } from '../ui/serviceColor'
 import { validatePatientForm, type PatientFormErrors, type PatientFormValues } from '../patients/patientForm'
 
 export interface WizardPrefill {
@@ -66,14 +67,6 @@ const STEPS = ['Service', 'Doctor', 'Date & Time', 'Confirm']
 const NEXT_LABELS = ['Next: Choose Doctor', 'Next: Pick a Time', 'Next: Confirm']
 const ANY = 'any'
 
-const ICON_TINT: Record<string, string> = {
-  mint: 'bg-tile-mint/15 text-tile-mint',
-  lavender: 'bg-tile-lavender/15 text-tile-lavender',
-  lemon: 'bg-tile-lemon/15 text-tile-lemon',
-  sky: 'bg-tile-sky/15 text-tile-sky',
-  peach: 'bg-tile-peach/15 text-tile-peach',
-  rose: 'bg-tile-rose/15 text-tile-rose',
-}
 
 const EMPTY_PERSON: PatientFormValues = {
   firstName: '',
@@ -104,12 +97,12 @@ function RadioCard({
   return (
     <label
       className={cn(
-        'relative flex cursor-pointer rounded-xl border p-3.5 transition-[border-color,background-color,box-shadow]',
-        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-soft',
+        'relative flex cursor-pointer rounded-lg border p-3.5 transition-colors',
+        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
         checked
-          ? 'border-brand-soft/80 bg-brand/18 shadow-[0_0_0_1px_rgb(123_77_255/0.35),0_12px_30px_-14px_rgb(123_77_255/0.9)]'
-          : 'border-line bg-panel-2/60 hover:border-line-strong hover:bg-panel-2',
-        disabled && 'cursor-not-allowed opacity-50 hover:border-line hover:bg-panel-2/60',
+          ? 'border-ink bg-surface ring-1 ring-ink'
+          : 'border-line bg-surface hover:border-line-strong',
+        disabled && 'cursor-not-allowed opacity-50 hover:border-line',
         className,
       )}
     >
@@ -343,7 +336,7 @@ export function BookingWizard({ mode, prefill }: BookingWizardProps) {
         </div>
 
         {step < 3 && (
-          <div className="sticky bottom-0 z-10 flex items-center justify-between gap-3 rounded-b-[inherit] border-t border-line-soft bg-panel/95 px-4 py-3 backdrop-blur sm:px-6 lg:static lg:bg-transparent lg:backdrop-blur-none">
+          <div className="sticky bottom-0 z-10 flex items-center justify-between gap-3 rounded-b-[inherit] border-t border-line-soft bg-surface px-4 py-3 sm:px-6 lg:static lg:bg-transparent lg:">
             {step > 0 ? (
               <Button variant="ghost" icon={<ArrowLeft />} onClick={() => go(step - 1)}>
                 Back
@@ -418,16 +411,16 @@ function ServiceStep({
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-3">
         {services.map((s) => (
           <RadioCard key={s.id} name="service" checked={value === s.id} onChange={() => onChange(s.id)} className="flex-col gap-3">
-            <span className={cn('flex size-10 items-center justify-center rounded-xl', ICON_TINT[s.color])}>
-              <ServiceIcon icon={s.icon} className="size-5" />
+            <span className={cn('flex size-10 items-center justify-center rounded-md border border-l-[3px] border-line bg-surface-2 text-muted', SERVICE_STRIPE[s.color])}>
+              <ServiceIcon icon={s.icon} className="size-[18px]" />
             </span>
             <span>
-              <span className="block font-semibold text-ink">{s.name}</span>
+              <span className="block font-medium text-ink">{s.name}</span>
               <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                 <Clock3 className="size-3.5" aria-hidden />
                 {s.durationMin} minutes
               </span>
-              {showDescription && s.description && <span className="mt-1.5 block text-xs text-body">{s.description}</span>}
+              {showDescription && s.description && <span className="mt-1.5 block text-xs text-ink">{s.description}</span>}
             </span>
           </RadioCard>
         ))}
@@ -467,26 +460,26 @@ function StaffStep({
       <legend className="sr-only">Doctor</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         <RadioCard name="staff" checked={value === ANY} disabled={!soonest} onChange={() => onChange(ANY)} className="items-center gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand to-electric text-white">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-3 text-ink">
             <Sparkles className="size-4" aria-hidden />
           </span>
           <span className="min-w-0">
-            <span className="block font-semibold text-ink">Any available</span>
+            <span className="block font-medium text-ink">Any available</span>
             <span className="block text-xs text-muted">
               {staff.length} {staff.length === 1 ? 'person offers' : 'people offer'} this
             </span>
-            <span className="mt-0.5 block text-xs text-brand-soft">{nextLabel(soonest)}</span>
+            <span className="mt-0.5 block text-xs text-muted">{nextLabel(soonest)}</span>
           </span>
         </RadioCard>
         {staff.map((s) => {
           const d = next.get(s.id)
           return (
             <RadioCard key={s.id} name="staff" checked={value === s.id} disabled={!d} onChange={() => onChange(s.id)} className="items-center gap-3">
-              <Avatar name={s.name} seed={s.id} size="md" active={value === s.id} />
+              <Avatar name={s.name} size="md" active={value === s.id} />
               <span className="min-w-0">
-                <span className="block truncate font-semibold text-ink">{s.name}</span>
+                <span className="block truncate font-medium text-ink">{s.name}</span>
                 <span className="block truncate text-xs text-muted">{s.role}</span>
-                <span className={cn('mt-0.5 block text-xs', d ? 'text-body' : 'text-faint')}>{nextLabel(d)}</span>
+                <span className={cn('mt-0.5 block text-xs', d ? 'text-ink' : 'text-muted')}>{nextLabel(d)}</span>
               </span>
             </RadioCard>
           )
@@ -547,24 +540,24 @@ function DateTimeStep({
           marked={days}
           isDisabled={(d) => !days.has(fmt.iso(d))}
         />
-        <p className="mt-2 flex items-center gap-1.5 px-1 text-[11px] text-faint">
-          <span className="size-1.5 rounded-full bg-brand-soft" aria-hidden /> Days with free times
+        <p className="mt-2 flex items-center gap-1.5 px-1 text-[11px] text-muted">
+          <span className="size-1.5 rounded-full bg-muted" aria-hidden /> Days with free times
         </p>
       </div>
       <div className="min-w-0">
-        <p className="font-semibold text-ink">{date ? fmt.dayFull(date) : 'Choose a day'}</p>
+        <p className="font-medium text-ink">{date ? fmt.dayFull(date) : 'Choose a day'}</p>
         <p className="text-xs text-muted" aria-live="polite">
           {options.length === 0 ? 'No free times on this day.' : `${options.length} free ${options.length === 1 ? 'time' : 'times'}`}
         </p>
         {notice && (
-          <p role="status" className="mt-3 rounded-lg border border-st-pending/50 bg-st-pending/10 px-3 py-2 text-xs text-body">
+          <p role="status" className="mt-3 rounded-lg border border-st-pending/50 bg-st-pending/10 px-3 py-2 text-xs text-ink">
             {notice}
           </p>
         )}
         <div className="mt-3 space-y-4">
           {[...groups].map(([part, list]) => (
             <fieldset key={part}>
-              <legend className="mb-2 text-[11px] font-semibold tracking-wide text-faint uppercase">{part}</legend>
+              <legend className="mb-2 text-xs text-muted">{part}</legend>
               <div className="grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] gap-2">
                 {list.map((o) => {
                   const checked = time === o.time
@@ -572,11 +565,11 @@ function DateTimeStep({
                     <label
                       key={o.time}
                       className={cn(
-                        'flex h-9 cursor-pointer items-center justify-center rounded-lg border text-[13px] font-semibold transition-colors',
-                        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-soft',
+                        'flex h-9 cursor-pointer items-center justify-center rounded-md border text-[13px] font-medium transition-colors',
+                        'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                         checked
-                          ? 'border-brand-soft bg-brand text-white shadow-[var(--shadow-brand)]'
-                          : 'border-line bg-panel-2/60 text-body hover:border-brand/70 hover:text-ink',
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-line bg-surface text-ink hover:border-line-strong',
                       )}
                     >
                       <input type="radio" name="time" className="sr-only" checked={checked} onChange={() => onTime(o.time)} />
@@ -589,8 +582,8 @@ function DateTimeStep({
           ))}
         </div>
         {time && resolvedStaff && (
-          <p className="mt-4 flex items-center gap-2 rounded-lg border border-line-soft bg-panel-2/60 px-3 py-2 text-xs text-body">
-            <UserRound className="size-4 text-brand-soft" aria-hidden />
+          <p className="mt-4 flex items-center gap-2 rounded-lg border border-line-soft bg-surface-2 px-3 py-2 text-xs text-ink">
+            <UserRound className="size-4 text-muted" aria-hidden />
             {anyStaff ? 'First available: ' : 'With '}
             <strong className="text-ink">{resolvedStaff.name}</strong>
           </p>
@@ -887,10 +880,10 @@ function PatientPicker({
               const name = `${p.firstName} ${p.lastName}`
               return (
                 <RadioCard key={p.id} name="patient" checked={value === p.id} onChange={() => onChange(p.id)} className="items-center gap-3 p-2.5">
-                  <Avatar name={name} seed={p.id} active={value === p.id} />
+                  <Avatar name={name} active={value === p.id} />
                   <span className="min-w-0">
-                    <span className="block truncate font-semibold text-ink">{name}</span>
-                    <span className="block truncate text-xs text-faint">
+                    <span className="block truncate font-medium text-ink">{name}</span>
+                    <span className="block truncate text-xs text-muted">
                       #{p.code}, born {fmt.dateNumeric(`${p.dateOfBirth}T00:00:00`)}
                     </span>
                   </span>
@@ -909,11 +902,11 @@ function PatientPicker({
 function SummaryLine({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
     <div className="flex gap-3">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-panel-2 text-brand-soft [&_svg]:size-4">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-line-soft bg-surface-2 text-muted [&_svg]:size-4">
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-xs text-faint">{label}</p>
+        <p className="text-xs text-muted">{label}</p>
         <p className="text-ink">{children}</p>
       </div>
     </div>
@@ -954,18 +947,18 @@ function Summary({
           <li key={r.label} className="flex items-start gap-3">
             <span
               className={cn(
-                'flex size-8 shrink-0 items-center justify-center rounded-lg border [&_svg]:size-4',
-                r.value ? 'border-brand/50 bg-brand/15 text-brand-soft' : 'border-line-soft bg-panel-2 text-faint',
+                'flex size-8 shrink-0 items-center justify-center rounded-md border [&_svg]:size-4',
+                r.value ? 'border-line bg-surface-2 text-ink' : 'border-line-soft bg-surface-2 text-muted',
               )}
             >
               {r.icon}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-faint">{r.label}</p>
-              <p className={cn('truncate', r.value ? 'text-ink' : 'text-faint')}>{r.value || 'Not chosen yet'}</p>
+              <p className="text-xs text-muted">{r.label}</p>
+              <p className={cn('truncate', r.value ? 'text-ink' : 'text-muted')}>{r.value || 'Not chosen yet'}</p>
             </div>
             {r.value && step > r.step && (
-              <button type="button" onClick={() => onEdit(r.step)} className="text-xs font-semibold text-brand-soft hover:underline">
+              <button type="button" onClick={() => onEdit(r.step)} className="text-xs font-medium text-accent hover:text-accent-hover hover:underline">
                 Change<span className="sr-only"> {r.label.toLowerCase()}</span>
               </button>
             )}
@@ -995,10 +988,10 @@ function BookedView({
   const isAdmin = mode === 'admin'
   return (
     <section className="panel mx-auto max-w-xl px-6 py-8 text-center" aria-labelledby="booked-title">
-      <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-st-confirmed/15 text-good shadow-[0_0_30px_rgb(47_191_113/0.35)]">
+      <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-st-confirmed/10 text-good">
         {isAdmin ? <CalendarCheck2 className="size-7" /> : <MailCheck className="size-7" />}
       </div>
-      <h2 id="booked-title" ref={headingRef} tabIndex={-1} className="mt-4 text-xl font-bold focus:outline-none">
+      <h2 id="booked-title" ref={headingRef} tabIndex={-1} className="mt-4 text-xl font-semibold focus:outline-none">
         {isAdmin ? 'Appointment booked' : 'Request sent'}
       </h2>
       <p className="mt-1 text-muted">
@@ -1008,21 +1001,21 @@ function BookedView({
       </p>
       <dl className="subpanel mt-5 grid gap-3 p-4 text-left sm:grid-cols-2">
         <div>
-          <dt className="text-xs text-faint">Service</dt>
+          <dt className="text-xs text-muted">Service</dt>
           <dd className="text-ink">{serviceById.get(a.serviceId)?.name}</dd>
         </div>
         <div>
-          <dt className="text-xs text-faint">With</dt>
+          <dt className="text-xs text-muted">With</dt>
           <dd className="text-ink">{staffById.get(a.staffId)?.name}</dd>
         </div>
         <div>
-          <dt className="text-xs text-faint">When</dt>
+          <dt className="text-xs text-muted">When</dt>
           <dd className="text-ink">
             {fmt.dayWithYear(a.start)}, {fmt.timeRange(a.start, a.end)}
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-faint">Status</dt>
+          <dt className="text-xs text-muted">Status</dt>
           <dd>
             <StatusPill status={a.status} />
           </dd>
@@ -1049,8 +1042,8 @@ function BookedView({
         )}
       </div>
       {!isAdmin && (
-        <p className="mt-6 text-xs text-faint">
-          Need to change it? Call the clinic, or <Link to="/book" onClick={onAgain} className="text-brand-soft hover:underline">make another booking</Link>.
+        <p className="mt-6 text-xs text-muted">
+          Need to change it? Call the clinic, or <Link to="/book" onClick={onAgain} className="text-accent hover:text-accent-hover hover:underline">make another booking</Link>.
         </p>
       )}
     </section>

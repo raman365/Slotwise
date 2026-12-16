@@ -67,23 +67,23 @@ export function AppShell() {
       <button
         type="button"
         onClick={skipToContent}
-        className="sr-only z-50 rounded-lg bg-brand px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-50 rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >
         Skip to content
       </button>
       <div className="flex min-h-dvh">
-        <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 border-r border-line-soft bg-night-2/70 lg:block">
+        <aside className="sticky top-0 hidden h-dvh w-[236px] shrink-0 border-r border-line bg-surface lg:block">
           <Sidebar />
         </aside>
 
         {navOpen && (
           <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-            <div className="absolute inset-0 animate-fade-in bg-[#05041a]/70" onClick={() => setNavOpen(false)} aria-hidden />
-            <aside className="relative h-full w-[272px] max-w-[85vw] animate-drawer-in border-r border-line bg-night-2 shadow-[var(--shadow-pop)]">
+            <div className="absolute inset-0 animate-fade-in bg-ink/30" onClick={() => setNavOpen(false)} aria-hidden />
+            <aside className="relative h-full w-[272px] max-w-[85vw] animate-drawer-in border-r border-line bg-surface shadow-[var(--shadow-pop)]">
               <button
                 type="button"
                 onClick={() => setNavOpen(false)}
-                className="absolute top-5 right-3 rounded-lg p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+                className="absolute top-5 right-3 rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
                 aria-label="Close menu"
                 autoFocus
               >

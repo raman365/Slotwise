@@ -25,7 +25,7 @@ export function StaffFilter({ staff, hidden, onChange }: StaffFilterProps) {
         <button
           type="button"
           onClick={() => onChange(allShown ? staff.map((s) => s.id) : [])}
-          className="rounded-md px-1.5 py-0.5 text-xs font-semibold text-brand-soft hover:text-ink"
+          className="rounded-md px-1.5 py-0.5 text-xs font-medium text-accent hover:text-accent-hover hover:underline"
         >
           {allShown ? 'Clear all' : 'Show all'}
         </button>
@@ -38,11 +38,11 @@ export function StaffFilter({ staff, hidden, onChange }: StaffFilterProps) {
             <li key={s.id}>
               <label
                 htmlFor={id}
-                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 hover:bg-panel-3/60"
+                className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 hover:bg-surface-2"
               >
-                <Avatar name={s.name} seed={s.id} size="sm" active={checked && shown.length === 1} />
+                <Avatar name={s.name} size="sm" active={checked && shown.length === 1} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[12.5px] font-semibold text-ink">{s.name}</span>
+                  <span className="block truncate text-[12.5px] font-medium text-ink">{s.name}</span>
                   <span className="block truncate text-[11px] text-muted">{s.role}</span>
                 </span>
                 <Checkbox

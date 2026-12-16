@@ -84,14 +84,14 @@ export function MiniCalendar({ value, onChange, marked, highlightWeek, isDisable
   return (
     <div className={cn('select-none', className)}>
       <div className="mb-2 flex items-center justify-between">
-        <p id={titleId} className="pl-1 font-semibold text-ink" aria-live="polite">
+        <p id={titleId} className="pl-1 font-medium text-ink" aria-live="polite">
           {fmt.month(month)}
         </p>
         <div className="flex items-center">
           <button
             type="button"
             onClick={() => setMonth((m) => addMonths(m, -1))}
-            className="rounded-md p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+            className="rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
             aria-label="Previous month"
           >
             <ChevronLeft className="size-4" />
@@ -99,7 +99,7 @@ export function MiniCalendar({ value, onChange, marked, highlightWeek, isDisable
           <button
             type="button"
             onClick={() => setMonth((m) => addMonths(m, 1))}
-            className="rounded-md p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+            className="rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
             aria-label="Next month"
           >
             <ChevronRight className="size-4" />
@@ -109,7 +109,7 @@ export function MiniCalendar({ value, onChange, marked, highlightWeek, isDisable
       <div ref={grid} role="grid" aria-labelledby={titleId} className="text-center">
         <div role="row" className="grid grid-cols-7 pb-1">
           {WEEKDAYS.map((d) => (
-            <span key={d} role="columnheader" className="text-[11px] font-medium text-faint">
+            <span key={d} role="columnheader" className="text-[11px] font-medium text-muted">
               {d}
             </span>
           ))}
@@ -120,7 +120,7 @@ export function MiniCalendar({ value, onChange, marked, highlightWeek, isDisable
             role="row"
             className={cn(
               'grid grid-cols-7 rounded-lg',
-              highlightWeek && isSameWeek(week[0] as Date, value, WEEK_OPTIONS) && 'bg-brand/12',
+              highlightWeek && isSameWeek(week[0] as Date, value, WEEK_OPTIONS) && 'bg-surface-2',
             )}
           >
             {week.map((day) => {
@@ -142,17 +142,17 @@ export function MiniCalendar({ value, onChange, marked, highlightWeek, isDisable
                     className={cn(
                       'relative flex size-8 items-center justify-center rounded-full text-xs font-medium transition-colors',
                       selected
-                        ? 'bg-brand text-white shadow-[var(--shadow-brand)]'
+                        ? 'bg-ink text-white'
                         : outside
-                          ? 'text-faint hover:bg-panel-3'
-                          : 'text-body hover:bg-panel-3 hover:text-ink',
-                      !selected && isToday(day) && 'ring-1 ring-brand-soft text-ink',
+                          ? 'text-muted hover:bg-surface-2'
+                          : 'text-ink hover:bg-surface-2',
+                      !selected && isToday(day) && 'ring-1 ring-line-strong text-ink',
                       disabled && 'cursor-not-allowed opacity-35 hover:bg-transparent',
                     )}
                   >
                     {day.getDate()}
                     {marked?.has(iso) && !selected && (
-                      <span aria-hidden className="absolute bottom-0.5 size-1 rounded-full bg-brand-soft" />
+                      <span aria-hidden className="absolute bottom-0.5 size-1 rounded-full bg-muted" />
                     )}
                   </button>
                 </div>

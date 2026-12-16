@@ -23,18 +23,18 @@ export function Stepper({ steps, current, onSelect, className }: StepperProps) {
             <>
               <span
                 className={cn(
-                  'relative z-10 flex size-8 items-center justify-center rounded-full border-2 text-[13px] font-bold transition-colors',
-                  active && 'border-brand-soft bg-brand text-white shadow-[0_0_0_4px_rgb(123_77_255/0.22),0_0_18px_rgb(123_77_255/0.6)]',
-                  done && 'border-brand bg-brand/25 text-brand-soft',
-                  !active && !done && 'border-line-strong bg-night-2 text-muted',
+                  'relative z-10 flex size-7 items-center justify-center rounded-full border text-xs font-medium transition-colors',
+                  active && 'border-ink bg-ink text-white',
+                  done && 'border-ink bg-surface text-ink',
+                  !active && !done && 'border-line-strong bg-surface text-muted',
                 )}
               >
-                {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : i + 1}
+                {done ? <Check className="size-3.5" strokeWidth={2.5} aria-hidden /> : i + 1}
               </span>
               <span
                 className={cn(
-                  'mt-2 text-center text-[11px] font-semibold sm:text-xs',
-                  active ? 'text-ink' : done ? 'text-body' : 'text-faint',
+                  'mt-2 text-center text-[11px] sm:text-xs',
+                  active ? 'font-medium text-ink' : done ? 'text-ink' : 'text-muted',
                 )}
               >
                 {label}
@@ -48,8 +48,8 @@ export function Stepper({ steps, current, onSelect, className }: StepperProps) {
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute top-4 right-1/2 h-0.5 w-full -translate-y-1/2',
-                    i <= current ? 'bg-gradient-to-r from-brand to-brand-soft' : 'bg-line',
+                    'absolute top-3.5 right-1/2 h-px w-full -translate-y-1/2',
+                    i <= current ? 'bg-ink' : 'bg-line',
                   )}
                 />
               )}

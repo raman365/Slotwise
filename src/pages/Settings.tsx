@@ -23,7 +23,7 @@ function Section({ icon, title, description, children }: { icon: ReactNode; titl
   return (
     <Panel aria-labelledby={id} className="p-5">
       <div className="mb-4 flex items-start gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand/18 text-brand-soft ring-1 ring-brand/30 [&_svg]:size-4">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md border border-line bg-surface-2 text-muted [&_svg]:size-4">
           {icon}
         </span>
         <div>
@@ -178,11 +178,11 @@ export default function SettingsPage() {
                   <label
                     key={value}
                     className={cn(
-                      'cursor-pointer rounded-xl border p-3.5 transition-colors',
-                      'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-soft',
+                      'cursor-pointer rounded-lg border p-3.5 transition-colors',
+                      'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                       draft.terminology === value
-                        ? 'border-brand-soft/80 bg-brand/18'
-                        : 'border-line bg-panel-2/60 hover:border-line-strong',
+                        ? 'border-ink ring-1 ring-ink'
+                        : 'border-line bg-surface-2 hover:border-line-strong',
                     )}
                   >
                     <input
@@ -192,7 +192,7 @@ export default function SettingsPage() {
                       checked={draft.terminology === value}
                       onChange={() => set('terminology', value)}
                     />
-                    <span className="block font-semibold text-ink">{label}</span>
+                    <span className="block font-medium text-ink">{label}</span>
                     <span className="block text-xs text-muted">{hint}</span>
                   </label>
                 ))}
@@ -206,12 +206,12 @@ export default function SettingsPage() {
 
       <div
         className={cn(
-          'sticky bottom-3 z-20 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-strong/70 bg-panel-2/95 px-4 py-3 shadow-[var(--shadow-pop)] backdrop-blur transition-opacity',
+          'sticky bottom-3 z-20 mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3 shadow-[var(--shadow-pop)] transition-opacity',
           dirty ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
         aria-hidden={!dirty}
       >
-        <p className="text-[13px] text-body">You have unsaved changes.</p>
+        <p className="text-[13px] text-ink">You have unsaved changes.</p>
         <div className="flex gap-2">
           <Button
             variant="ghost"

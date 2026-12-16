@@ -44,12 +44,12 @@ const DEFAULT_PRESET: RangePreset = 'this_month'
 const SORT_KEYS: SortKey[] = ['date', 'patient', 'service', 'staff', 'status']
 
 const TILE_DOT: Record<string, string> = {
-  mint: 'bg-tile-mint',
-  lavender: 'bg-tile-lavender',
-  lemon: 'bg-tile-lemon',
-  sky: 'bg-tile-sky',
-  peach: 'bg-tile-peach',
-  rose: 'bg-tile-rose',
+  mint: 'bg-svc-mint',
+  lavender: 'bg-svc-lavender',
+  lemon: 'bg-svc-lemon',
+  sky: 'bg-svc-sky',
+  peach: 'bg-svc-peach',
+  rose: 'bg-svc-rose',
 }
 
 /** Filters live in the URL so a filtered view can be bookmarked or shared. */
@@ -355,8 +355,8 @@ export default function AppointmentsPage() {
 
         <div aria-live="polite" className="px-4 sm:px-5">
           {selected.size > 0 && (
-            <div className="mt-3 flex animate-fade-in flex-wrap items-center gap-2 rounded-xl border border-brand/50 bg-brand/12 px-3 py-2">
-              <p className="mr-auto text-[13px] font-semibold text-ink">
+            <div className="mt-3 flex animate-fade-in flex-wrap items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 py-2">
+              <p className="mr-auto text-[13px] font-medium text-ink">
                 {selected.size} selected
                 {selectedRows.length < selected.size && (
                   <span className="ml-1 font-normal text-muted">({selected.size - selectedRows.length} hidden by filters)</span>
@@ -409,7 +409,7 @@ export default function AppointmentsPage() {
                   Appointments, {describeRange(range)}, sorted by {f.sort} {f.dir === 'asc' ? 'ascending' : 'descending'}
                 </caption>
                 <thead>
-                  <tr className="text-xs text-muted [&>th]:border-b [&>th]:border-line-soft [&>th]:py-2.5 [&>th]:font-semibold">
+                  <tr className="text-xs text-muted [&>th]:border-b [&>th]:border-line-soft [&>th]:py-2.5 [&>th]:font-medium">
                     <th scope="col" className="w-12 pl-5">
                       <Checkbox
                         aria-label="Select all on this page"
@@ -439,27 +439,27 @@ export default function AppointmentsPage() {
                         key={a.id}
                         className={cn(
                           'group [&>td]:border-b [&>td]:border-line-soft/70 [&>td]:py-2.5',
-                          isSel ? 'bg-brand/10' : 'hover:bg-panel-2/70',
+                          isSel ? 'bg-surface-2' : 'hover:bg-surface-2',
                         )}
                       >
                         <td className="pl-5">
                           <Checkbox aria-label={`Select ${name}, ${fmt.dayTime(a.start)}`} checked={isSel} onChange={() => toggleOne(a.id)} />
                         </td>
                         <td className="pr-3">
-                          <Link to={`/patients/${a.patientId}`} className="font-semibold text-ink hover:text-brand-soft hover:underline">
+                          <Link to={`/patients/${a.patientId}`} className="font-medium text-ink hover:text-accent hover:underline">
                             {name}
                           </Link>
-                          <p className="flex items-center gap-1.5 text-xs text-faint">
+                          <p className="flex items-center gap-1.5 text-xs text-muted">
                             #{p?.code}
                             {a.source === 'online' && (
-                              <span title="Booked online" className="inline-flex items-center gap-1 text-brand-soft">
+                              <span title="Booked online" className="inline-flex items-center gap-1 text-muted">
                                 <Globe className="size-3" aria-hidden />
                                 <span className="sr-only">Booked online</span>
                               </span>
                             )}
                           </p>
                         </td>
-                        <td className="pr-3 text-body">
+                        <td className="pr-3 text-ink">
                           <span className="flex items-center gap-2">
                             <span aria-hidden className={cn('size-2 shrink-0 rounded-full', TILE_DOT[s?.color ?? 'lavender'])} />
                             {s?.name}
@@ -468,10 +468,10 @@ export default function AppointmentsPage() {
                         <td className="pr-3">
                           <Link
                             to={`/calendar?date=${fmt.iso(a.start)}&appointment=${a.id}`}
-                            className="flex items-center gap-2.5 rounded-md hover:text-brand-soft"
+                            className="flex items-center gap-2.5 rounded-md hover:text-accent"
                             title="Open in calendar"
                           >
-                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-panel-2 text-muted">
+                            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-surface-2 text-muted">
                               <CalendarDays className="size-4" aria-hidden />
                             </span>
                             <span>
@@ -480,7 +480,7 @@ export default function AppointmentsPage() {
                             </span>
                           </Link>
                         </td>
-                        <td className="pr-3 text-body">{lookups.staffById.get(a.staffId)?.name}</td>
+                        <td className="pr-3 text-ink">{lookups.staffById.get(a.staffId)?.name}</td>
                         <td className="pr-3">
                           <StatusPill status={a.status} />
                         </td>
@@ -523,7 +523,7 @@ export default function AppointmentsPage() {
                 const isSel = selected.has(a.id)
                 const name = nameOf(a)
                 return (
-                  <li key={a.id} className={cn('flex gap-3 px-4 py-3', isSel && 'bg-brand/10')}>
+                  <li key={a.id} className={cn('flex gap-3 px-4 py-3', isSel && 'bg-surface-2')}>
                     <Checkbox
                       className="mt-0.5"
                       aria-label={`Select ${name}, ${fmt.dayTime(a.start)}`}
@@ -532,7 +532,7 @@ export default function AppointmentsPage() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <Link to={`/patients/${a.patientId}`} className="truncate font-semibold text-ink hover:underline">
+                        <Link to={`/patients/${a.patientId}`} className="truncate font-medium text-ink hover:underline">
                           {name}
                         </Link>
                         <StatusPill status={a.status} />
@@ -542,7 +542,7 @@ export default function AppointmentsPage() {
                       </p>
                       <Link
                         to={`/calendar?date=${fmt.iso(a.start)}&appointment=${a.id}`}
-                        className="mt-1 inline-flex items-center gap-1.5 text-xs text-body hover:text-brand-soft"
+                        className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink hover:text-accent"
                       >
                         <CalendarDays className="size-3.5 text-muted" aria-hidden />
                         {fmt.dayShort(a.start)}, {fmt.timeRange(a.start, a.end)}

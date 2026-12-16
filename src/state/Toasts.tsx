@@ -30,7 +30,7 @@ const ICONS = { success: CircleCheck, error: CircleAlert, info: Info } as const
 const TONE_CLASS: Record<Tone, string> = {
   success: 'text-good',
   error: 'text-bad',
-  info: 'text-brand-soft',
+  info: 'text-muted',
 }
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -72,11 +72,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={t.id}
-              className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-xl border border-line bg-panel-2 px-4 py-3 shadow-[var(--shadow-pop)]"
+              className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-lg border border-line bg-surface px-4 py-3 shadow-[var(--shadow-pop)]"
             >
               <Icon className={cn('mt-0.5 size-4 shrink-0', TONE_CLASS[t.tone])} aria-hidden />
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-ink">{t.title}</p>
+                <p className="font-medium text-ink">{t.title}</p>
                 {t.description && <p className="mt-0.5 text-muted">{t.description}</p>}
               </div>
               {t.action && (
@@ -86,7 +86,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     t.action?.onClick()
                     dismiss(t.id)
                   }}
-                  className="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-brand-soft hover:bg-panel-3 hover:text-ink"
+                  className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-accent hover:bg-surface-2 hover:text-accent-hover"
                 >
                   {t.action.label}
                 </button>
@@ -94,7 +94,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                className="-mr-1 rounded-md p-1 text-faint hover:bg-panel-3 hover:text-ink"
+                className="-mr-1 rounded-md p-1 text-muted hover:bg-surface-2 hover:text-ink"
                 aria-label="Dismiss notification"
               >
                 <X className="size-3.5" />

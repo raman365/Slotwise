@@ -13,18 +13,10 @@ import { Select } from '../ui/Select'
 import { Checkbox } from '../ui/Checkbox'
 import { Avatar } from '../ui/Avatar'
 import { SERVICE_ICON_LABELS, SERVICE_ICONS } from '../ui/ServiceIcon'
-import { TILE_BG } from '../calendar/AppointmentTile'
+import { SERVICE_COLOR_NAMES, SERVICE_STRIPE, SERVICE_SWATCH } from '../ui/serviceColor'
 
 const DURATIONS = [10, 15, 20, 30, 40, 45, 60, 75, 90, 120]
 const BUFFERS = [0, 5, 10, 15, 20, 30]
-const COLOR_NAMES: Record<TileColor, string> = {
-  mint: 'Mint',
-  lavender: 'Lavender',
-  lemon: 'Lemon',
-  sky: 'Sky',
-  peach: 'Peach',
-  rose: 'Rose',
-}
 const ICONS = Object.keys(SERVICE_ICONS) as ServiceIconName[]
 
 const schema = z.object({
@@ -118,13 +110,13 @@ export function ServiceFormDialog({ open, service, onClose }: ServiceFormDialogP
       }
     >
       <form id="service-form" noValidate onSubmit={submit} className="space-y-4 px-5 pb-5">
-        <div className="flex items-center gap-3 rounded-xl border border-line-soft bg-night-2/50 p-3" aria-hidden>
-          <div className={cn('flex h-14 flex-1 flex-col justify-center rounded-lg px-3 text-tile-ink', TILE_BG[color])}>
-            <p className="flex items-center gap-1.5 text-[12px] font-bold">
+        <div className="flex items-center gap-3 rounded-lg border border-line-soft bg-sunken p-3" aria-hidden>
+          <div className={cn('flex h-14 flex-1 flex-col justify-center rounded-[5px] border border-l-[3px] border-line bg-surface px-3 text-ink', SERVICE_STRIPE[color])}>
+            <p className="flex items-center gap-1.5 text-[12px] font-medium">
               <PreviewIcon className="size-3.5" />
               {name.trim() || 'Service name'}
             </p>
-            <p className="text-[11px] opacity-75">
+            <p className="text-[11px] text-muted">
               09:00-{String(9 + Math.floor(durationMin / 60)).padStart(2, '0')}:{String(durationMin % 60).padStart(2, '0')}
             </p>
           </div>
@@ -189,17 +181,17 @@ export function ServiceFormDialog({ open, service, onClose }: ServiceFormDialogP
             {TILE_COLORS.map((c) => (
               <label
                 key={c}
-                title={COLOR_NAMES[c]}
+                title={SERVICE_COLOR_NAMES[c]}
                 className={cn(
-                  'relative flex size-9 cursor-pointer items-center justify-center rounded-full ring-offset-2 ring-offset-panel transition-shadow',
-                  TILE_BG[c],
-                  color === c ? 'ring-2 ring-brand-soft' : 'hover:ring-2 hover:ring-line-strong',
-                  'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-brand-soft',
+                  'relative flex size-9 cursor-pointer items-center justify-center rounded-full ring-offset-2 ring-offset-surface transition-shadow',
+                  SERVICE_SWATCH[c],
+                  color === c ? 'ring-2 ring-ink' : 'hover:ring-2 hover:ring-line-strong',
+                  'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-ink',
                 )}
               >
                 <input type="radio" name="svc-color" className="sr-only" checked={color === c} onChange={() => setColor(c)} />
-                <span className="sr-only">{COLOR_NAMES[c]}</span>
-                {color === c && <Check className="size-4 text-tile-ink" strokeWidth={3} aria-hidden />}
+                <span className="sr-only">{SERVICE_COLOR_NAMES[c]}</span>
+                {color === c && <Check className="size-4 text-white" strokeWidth={3} aria-hidden />}
               </label>
             ))}
           </div>
@@ -216,8 +208,8 @@ export function ServiceFormDialog({ open, service, onClose }: ServiceFormDialogP
                   title={SERVICE_ICON_LABELS[i]}
                   className={cn(
                     'flex h-10 cursor-pointer items-center justify-center rounded-lg border transition-colors',
-                    icon === i ? 'border-brand-soft bg-brand/20 text-ink' : 'border-line-soft text-muted hover:border-line-strong hover:text-ink',
-                    'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-soft',
+                    icon === i ? 'border-ink bg-surface-2 text-ink ring-1 ring-ink' : 'border-line text-muted hover:border-line-strong hover:text-ink',
+                    'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
                   )}
                 >
                   <input type="radio" name="svc-icon" className="sr-only" checked={icon === i} onChange={() => setIcon(i)} />
@@ -241,11 +233,11 @@ export function ServiceFormDialog({ open, service, onClose }: ServiceFormDialogP
                     setErrors((er) => ({ ...er, staff: undefined }))
                   }}
                 />
-                <Avatar name={s.name} seed={s.id} size="xs" />
-                <span className="min-w-0 flex-1 text-[13px] text-body">
-                  {s.name} <span className="text-xs text-faint">{s.role}</span>
+                <Avatar name={s.name} size="xs" />
+                <span className="min-w-0 flex-1 text-[13px] text-ink">
+                  {s.name} <span className="text-xs text-muted">{s.role}</span>
                 </span>
-                {!s.active && <span className="text-[11px] text-faint">Not taking bookings</span>}
+                {!s.active && <span className="text-[11px] text-muted">Not taking bookings</span>}
               </label>
             ))}
           </div>

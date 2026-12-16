@@ -29,7 +29,7 @@ export function Pagination({ page, pageSize, total, onChange, noun = 'appointmen
   const pages = Math.max(1, Math.ceil(total / pageSize))
   const from = total === 0 ? 0 : (page - 1) * pageSize + 1
   const to = Math.min(total, page * pageSize)
-  const btn = 'flex size-8 items-center justify-center rounded-lg text-xs font-semibold transition-colors'
+  const btn = 'flex size-8 items-center justify-center rounded-lg text-xs font-medium transition-colors'
 
   return (
     <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3">
@@ -41,7 +41,7 @@ export function Pagination({ page, pageSize, total, onChange, noun = 'appointmen
           <li>
             <button
               type="button"
-              className={cn(btn, 'text-muted hover:bg-panel-3 hover:text-ink disabled:opacity-40')}
+              className={cn(btn, 'text-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40')}
               onClick={() => onChange(page - 1)}
               disabled={page === 1}
               aria-label="Previous page"
@@ -51,7 +51,7 @@ export function Pagination({ page, pageSize, total, onChange, noun = 'appointmen
           </li>
           {pageList(page, pages).map((p, i) =>
             p === null ? (
-              <li key={`gap-${i}`} className="w-6 text-center text-xs text-faint" aria-hidden>
+              <li key={`gap-${i}`} className="w-6 text-center text-xs text-muted" aria-hidden>
                 ...
               </li>
             ) : (
@@ -63,7 +63,7 @@ export function Pagination({ page, pageSize, total, onChange, noun = 'appointmen
                   aria-label={`Page ${p}`}
                   className={cn(
                     btn,
-                    p === page ? 'bg-brand text-white shadow-[var(--shadow-brand)]' : 'text-body hover:bg-panel-3 hover:text-ink',
+                    p === page ? 'bg-surface-3 font-medium text-ink' : 'text-ink hover:bg-surface-2',
                   )}
                 >
                   {p}
@@ -74,7 +74,7 @@ export function Pagination({ page, pageSize, total, onChange, noun = 'appointmen
           <li>
             <button
               type="button"
-              className={cn(btn, 'text-muted hover:bg-panel-3 hover:text-ink disabled:opacity-40')}
+              className={cn(btn, 'text-muted hover:bg-surface-2 hover:text-ink disabled:opacity-40')}
               onClick={() => onChange(page + 1)}
               disabled={page === pages}
               aria-label="Next page"

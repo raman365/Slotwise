@@ -8,9 +8,6 @@ import {
   CalendarDays,
   CalendarRange,
   Check,
-  Clock3,
-  Gauge,
-  Globe,
   Inbox,
   Plus,
   Sunrise,
@@ -19,7 +16,7 @@ import type { Appointment, Staff } from '../types'
 import { useData, useDb, useLookups, useTerms } from '../state/DataContext'
 import { useToast } from '../state/Toasts'
 import { useNow } from '../hooks/useNow'
-import { fmt, greeting, weekBounds } from '../lib/dates'
+import { fmt, weekBounds } from '../lib/dates'
 import { isOpen } from '../lib/status'
 import { getWorkingWindow, isBlocking } from '../lib/scheduling'
 import { availableMinutes, bookedMinutes, utilisation } from '../lib/reports'
@@ -31,30 +28,20 @@ import { StatusPill } from '../components/ui/StatusPill'
 import { Avatar } from '../components/ui/Avatar'
 import { EmptyState } from '../components/ui/EmptyState'
 import { ServiceIcon } from '../components/ui/ServiceIcon'
-
-const TILE_BAR: Record<string, string> = {
-  mint: 'bg-tile-mint',
-  lavender: 'bg-tile-lavender',
-  lemon: 'bg-tile-lemon',
-  sky: 'bg-tile-sky',
-  peach: 'bg-tile-peach',
-  rose: 'bg-tile-rose',
-}
+import { SERVICE_SWATCH } from '../components/ui/serviceColor'
 
 function calendarLink(a: Appointment) {
   return `/calendar?date=${fmt.iso(a.start)}&appointment=${a.id}`
 }
 
 export default function DashboardPage() {
-  const db = useDb()
   const now = useNow()
-  const firstName = db.settings.currentUser.split(' ')[0]
 
   return (
     <>
       <PageHeader
         title="Dashboard"
-        subtitle={`${greeting(now)}, ${firstName}. ${fmt.dayFull(now)}.`}
+        subtitle={fmt.dayFull(now)}
         actions={
           <>
             <ButtonLink to="/calendar" variant="secondary" icon={<CalendarDays />}>
@@ -84,34 +71,22 @@ export default function DashboardPage() {
 /* ------------------------------------------------------------------ KPIs */
 
 interface StatCardProps {
-  icon: ReactNode
-  tone: 'violet' | 'blue' | 'amber' | 'green'
   label: string
   value: ReactNode
   foot: ReactNode
   to?: string
 }
 
-const TONES = {
-  violet: 'bg-brand/18 text-brand-soft ring-brand/30',
-  blue: 'bg-electric/18 text-[#9db5ff] ring-electric/30',
-  amber: 'bg-st-pending/15 text-st-pending ring-st-pending/30',
-  green: 'bg-st-confirmed/15 text-good ring-st-confirmed/30',
-}
-
-function StatCard({ icon, tone, label, value, foot, to }: StatCardProps) {
+function StatCard({ label, value, foot, to }: StatCardProps) {
   const body = (
     <>
-      <span className={cn('flex size-8 items-center justify-center rounded-lg ring-1 [&_svg]:size-4', TONES[tone])}>
-        {icon}
-      </span>
-      <p className="mt-3 text-xs font-medium text-muted">{label}</p>
-      <p className="mt-0.5 text-[28px] leading-none font-bold tracking-[-0.02em] text-ink">{value}</p>
-      <div className="mt-2.5 text-xs text-muted">{foot}</div>
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-1.5 text-[26px] leading-none font-medium tracking-[-0.01em] text-ink">{value}</p>
+      <div className="mt-2 text-xs text-muted">{foot}</div>
     </>
   )
   return to ? (
-    <Link to={to} className="panel block p-4 transition-colors hover:border-line-strong">
+    <Link to={to} className="panel block p-4 transition-colors hover:bg-surface-2">
       {body}
     </Link>
   ) : (
@@ -125,12 +100,7 @@ function Delta({ value, suffix, invert = false }: { value: number; suffix: strin
   const Icon = value > 0 ? ArrowUpRight : ArrowDownRight
   return (
     <span className="inline-flex items-center gap-1">
-      <span
-        className={cn(
-          'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-semibold',
-          good ? 'bg-st-confirmed/15 text-good' : 'bg-st-cancelled/15 text-bad',
-        )}
-      >
+      <span className={cn('inline-flex items-center gap-0.5 font-medium', good ? 'text-good' : 'text-bad')}>
         <Icon className="size-3" aria-hidden />
         {value > 0 ? '+' : ''}
         {value}
@@ -166,22 +136,18 @@ function KpiRow({ now }: { now: Date }) {
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       <StatCard
-        icon={<CalendarDays />}
-        tone="violet"
         label="Appointments today"
         value={k.today.length}
         foot={<Delta value={k.today.length - k.sameDayLastWeek.length} suffix={`vs last ${weekdayName}`} />}
         to="/calendar"
       />
       <StatCard
-        icon={<Clock3 />}
-        tone="blue"
         label="Still to see today"
         value={k.remaining.length}
         foot={
           next ? (
             <span>
-              Next at <span className="font-semibold text-ink">{fmt.time(next.start)}</span> with{' '}
+              Next at <span className="font-medium text-ink">{fmt.time(next.start)}</span> with{' '}
               {staffById.get(next.staffId)?.name}
             </span>
           ) : (
@@ -190,16 +156,12 @@ function KpiRow({ now }: { now: Date }) {
         }
       />
       <StatCard
-        icon={<Globe />}
-        tone="amber"
         label="Online requests"
         value={k.pending.length}
         foot={k.pending.length ? 'Waiting for approval' : 'All caught up'}
         to="/appointments?status=pending&range=upcoming"
       />
       <StatCard
-        icon={<Gauge />}
-        tone="green"
         label="Utilisation this week"
         value={`${Math.round(k.util * 100)}%`}
         foot={<Delta value={Math.round((k.util - k.utilPrev) * 100)} suffix="pp vs last week" />}
@@ -267,11 +229,11 @@ function TodayAgenda({ now }: { now: Date }) {
                 <Link
                   to={calendarLink(a)}
                   className={cn(
-                    'group grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-panel-3/60',
-                    current && 'bg-electric/10 ring-1 ring-electric/40',
+                    'group grid grid-cols-[3.25rem_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface-2',
+                    current && 'bg-surface-2 ring-1 ring-line',
                   )}
                 >
-                  <span className={cn('text-[13px] font-semibold', past ? 'text-muted' : 'text-ink')}>
+                  <span className={cn('text-[13px] font-medium', past ? 'text-muted' : 'text-ink')}>
                     {fmt.time(a.start)}
                   </span>
                   <span className="flex min-w-0 items-center gap-3">
@@ -279,15 +241,14 @@ function TodayAgenda({ now }: { now: Date }) {
                       aria-hidden
                       className={cn(
                         'h-9 w-1 shrink-0 rounded-full',
-                        TILE_BAR[service?.color ?? 'lavender'],
+                        SERVICE_SWATCH[service?.color ?? 'lavender'],
                         past && 'opacity-40',
                       )}
                     />
                     <span className="min-w-0">
                       <span
                         className={cn(
-                          'block truncate font-semibold',
-                          past ? 'text-body' : 'text-ink',
+                          'block truncate font-medium text-ink',
                           a.status === 'cancelled' && 'line-through decoration-muted',
                         )}
                       >
@@ -313,9 +274,9 @@ function TodayAgenda({ now }: { now: Date }) {
 function NowMarker({ now }: { now: Date }) {
   return (
     <div className="my-1 flex items-center gap-2 px-2" aria-label={`Current time ${fmt.time(now)}`}>
-      <span className="rounded-md bg-brand px-1.5 py-0.5 text-[11px] font-semibold text-white">{fmt.time(now)}</span>
-      <span className="relative h-px flex-1 border-t border-dashed border-brand-soft/80">
-        <span className="absolute -top-[3.5px] left-0 size-1.5 rounded-full bg-brand-soft" />
+      <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-medium text-white">{fmt.time(now)}</span>
+      <span className="relative h-px flex-1 border-t border-accent">
+        <span className="absolute -top-[3.5px] left-0 size-1.5 rounded-full bg-accent" />
       </span>
     </div>
   )
@@ -383,11 +344,11 @@ function ApprovalQueue({ now }: { now: Date }) {
             const name = p ? `${p.firstName} ${p.lastName}` : `Unknown ${terms.personLower}`
             return (
               <li key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-                <Avatar name={name} seed={a.patientId} />
+                <Avatar name={name} />
                 <div className="min-w-[11rem] flex-1">
-                  <p className="truncate font-semibold text-ink">{name}</p>
+                  <p className="truncate font-medium text-ink">{name}</p>
                   <p className="truncate text-xs text-muted">{s?.name}</p>
-                  <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-body">
+                  <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-ink">
                     <CalendarClock className="size-3.5 shrink-0 text-muted" aria-hidden />
                     <span className="truncate">
                       {fmt.dayTime(a.start)}, {staffById.get(a.staffId)?.name}
@@ -459,14 +420,14 @@ function StaffToday({ now }: { now: Date }) {
       <ul className="mt-3 space-y-3.5 px-5 pb-5">
         {rows.working.map(({ staff, window, pct, count }) => (
           <li key={staff.id} className="flex items-center gap-3">
-            <Avatar name={staff.name} seed={staff.id} />
+            <Avatar name={staff.name} />
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline justify-between gap-2">
-                <p className="truncate font-semibold text-ink">{staff.name}</p>
-                <p className="shrink-0 text-xs font-semibold text-ink">{Math.round(pct * 100)}%</p>
+                <p className="truncate font-medium text-ink">{staff.name}</p>
+                <p className="shrink-0 text-xs font-medium text-ink">{Math.round(pct * 100)}%</p>
               </div>
               <div
-                className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-night-2"
+                className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-sunken"
                 role="meter"
                 aria-valuemin={0}
                 aria-valuemax={100}
@@ -474,7 +435,7 @@ function StaffToday({ now }: { now: Date }) {
                 aria-label={`${staff.name} booked`}
               >
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand to-electric"
+                  className="h-full rounded-full bg-accent"
                   style={{ width: `${Math.max(2, pct * 100)}%` }}
                 />
               </div>
@@ -554,18 +515,18 @@ function ComingUp({ now }: { now: Date }) {
                 const s = serviceById.get(a.serviceId)
                 const name = p ? `${p.firstName} ${p.lastName}` : 'Unknown'
                 return (
-                  <tr key={a.id} className="hover:bg-panel-3/40">
+                  <tr key={a.id} className="hover:bg-surface-2">
                     <td className="px-3 py-2.5">
                       <Link to={calendarLink(a)} className="flex items-center gap-2.5 rounded-md">
-                        <Avatar name={name} seed={a.patientId} size="xs" />
+                        <Avatar name={name} size="xs" />
                         <span>
-                          <span className="block font-semibold text-ink">{name}</span>
+                          <span className="block font-medium text-ink">{name}</span>
                           <span className="block text-[11px] text-muted">#{p?.code}</span>
                         </span>
                       </Link>
                     </td>
                     <td className="px-3 py-2.5">
-                      <span className="flex items-center gap-2 text-body">
+                      <span className="flex items-center gap-2 text-ink">
                         {s && <ServiceIcon icon={s.icon} className="size-3.5 text-muted" />}
                         {s?.name}
                       </span>
@@ -579,7 +540,7 @@ function ComingUp({ now }: { now: Date }) {
                         </span>
                       </span>
                     </td>
-                    <td className="px-3 py-2.5 text-body">{staffById.get(a.staffId)?.name}</td>
+                    <td className="px-3 py-2.5 text-ink">{staffById.get(a.staffId)?.name}</td>
                     <td className="px-3 py-2.5">
                       <StatusPill status={a.status} />
                     </td>

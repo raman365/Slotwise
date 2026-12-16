@@ -23,7 +23,7 @@ export default function PublicBookingPage() {
         <Logo subtitle="Online Booking" />
         {db && (
           <p className="flex items-center gap-1.5 text-right text-xs text-muted">
-            <ShieldCheck className="size-4 text-good" aria-hidden />
+            <ShieldCheck className="size-4 text-muted" aria-hidden />
             {db.settings.businessName}
           </p>
         )}
@@ -31,8 +31,8 @@ export default function PublicBookingPage() {
 
       <main className="mt-8 flex-1" id="main">
         <div className="mb-6">
-          <p className="text-xs font-semibold tracking-wide text-brand-soft uppercase">Online Booking</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Book an appointment</h1>
+          <p className="text-xs text-muted">Online booking</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Book an appointment</h1>
           <p className="mt-1.5 max-w-xl text-muted">
             Choose a service, pick a time that suits you and send your request. We confirm every booking by email.
           </p>
@@ -54,8 +54,8 @@ export default function PublicBookingPage() {
       {db && (
         <footer className="mt-10 grid gap-4 border-t border-line-soft pt-6 text-xs text-muted sm:grid-cols-2">
           <div>
-            <p className="flex items-center gap-1.5 font-semibold text-body">
-              <Clock3 className="size-4 text-brand-soft" aria-hidden /> Opening hours
+            <p className="flex items-center gap-1.5 font-medium text-ink">
+              <Clock3 className="size-4 text-muted" aria-hidden /> Opening hours
             </p>
             <dl className="mt-2 grid max-w-xs grid-cols-[6rem_1fr] gap-y-0.5">
               {WEEKDAYS.map((d) => {
@@ -63,15 +63,15 @@ export default function PublicBookingPage() {
                 return (
                   <div key={d} className="contents">
                     <dt>{DAY_NAMES[d - 1]}</dt>
-                    <dd className="text-body">{h ? `${h.start} to ${h.end}` : 'Closed'}</dd>
+                    <dd className="text-ink">{h ? `${h.start} to ${h.end}` : 'Closed'}</dd>
                   </div>
                 )
               })}
             </dl>
           </div>
           <div className="sm:text-right">
-            <p className="flex items-center gap-1.5 font-semibold text-body sm:justify-end">
-              <MapPin className="size-4 text-brand-soft" aria-hidden /> {db.settings.businessName}
+            <p className="flex items-center gap-1.5 font-medium text-ink sm:justify-end">
+              <MapPin className="size-4 text-muted" aria-hidden /> {db.settings.businessName}
             </p>
             <p className="mt-2">Powered by Slotwise. Demo data only, no real bookings are made.</p>
           </div>

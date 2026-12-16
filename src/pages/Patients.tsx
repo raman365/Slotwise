@@ -113,7 +113,7 @@ export default function PatientsPage() {
                 />
                 <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
               </div>
-              <p className="mt-2 text-xs text-faint" aria-live="polite">
+              <p className="mt-2 text-xs text-muted" aria-live="polite">
                 {list.length === sorted.length
                   ? `${sorted.length} ${terms.peopleLower}`
                   : `${list.length} of ${sorted.length} ${terms.peopleLower}`}
@@ -141,18 +141,18 @@ export default function PatientsPage() {
                         to={`/patients/${p.id}`}
                         aria-current={active ? 'true' : undefined}
                         className={cn(
-                          'flex items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors',
+                          'flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors',
                           active
-                            ? 'border-brand/70 bg-brand/18 shadow-[0_0_0_1px_rgb(123_77_255/0.25),0_10px_24px_-14px_rgb(123_77_255/0.9)]'
-                            : 'border-transparent hover:bg-panel-2',
+                            ? 'border-line bg-surface-2'
+                            : 'border-transparent hover:bg-surface-2',
                         )}
                       >
-                        <Avatar name={fullName(p)} seed={p.id} active={active} size="md" />
+                        <Avatar name={fullName(p)} active={active} size="md" />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-semibold text-ink">{fullName(p)}</span>
-                          <span className="block text-xs text-faint">#{p.code}</span>
+                          <span className="block truncate font-medium text-ink">{fullName(p)}</span>
+                          <span className="block text-xs text-muted">#{p.code}</span>
                         </span>
-                        {active && <Check className="size-4 shrink-0 text-brand-soft" aria-hidden />}
+                        {active && <Check className="size-4 shrink-0 text-ink" aria-hidden />}
                       </Link>
                     </li>
                   )
@@ -246,22 +246,22 @@ function PatientDetail({ patient, onEdit, onDeleted }: { patient: Patient; onEdi
       <div className="flex items-center gap-3 px-4 pt-5 sm:gap-4 sm:px-5">
         <Link
           to="/patients"
-          className="-ml-1 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-panel-3 hover:text-ink lg:hidden"
+          className="-ml-1 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-ink lg:hidden"
           aria-label={`All ${terms.peopleLower}`}
         >
           <ArrowLeft className="size-4" />
         </Link>
-        <Avatar name={name} seed={patient.id} size="lg" active />
+        <Avatar name={name} size="lg" active />
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg leading-tight font-bold tracking-[-0.01em] break-words sm:text-xl">{name}</h2>
+          <h2 className="text-lg leading-tight font-semibold tracking-[-0.01em] break-words sm:text-xl">{name}</h2>
           <p className="text-xs text-muted">
             #{patient.code}
-            <span className="mx-1.5 text-faint" aria-hidden>
+            <span className="mx-1.5 text-muted" aria-hidden>
               ·
             </span>
             {ageOn(patient.dateOfBirth, now)} years
             <span className="max-sm:hidden">
-              <span className="mx-1.5 text-faint" aria-hidden>
+              <span className="mx-1.5 text-muted" aria-hidden>
                 ·
               </span>
               {terms.person} since {fmt.month(patient.createdAt)}
@@ -339,11 +339,11 @@ function PatientDetail({ patient, onEdit, onDeleted }: { patient: Patient; onEdi
 function InfoRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
     <div className="flex gap-3 py-2.5">
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-panel-2 text-muted [&_svg]:size-4">
+      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-line-soft bg-surface-2 text-muted [&_svg]:size-4">
         {icon}
       </span>
       <div className="min-w-0">
-        <dt className="text-xs text-faint">{label}</dt>
+        <dt className="text-xs text-muted">{label}</dt>
         <dd className="mt-0.5 break-words text-ink">{children}</dd>
       </div>
     </div>
@@ -372,7 +372,7 @@ function Overview({
     { label: 'Cancelled', value: count('cancelled') },
     { label: 'No shows', value: count('no_show') },
   ]
-  const missing = <span className="text-faint">Not recorded</span>
+  const missing = <span className="text-muted">Not recorded</span>
 
   return (
     <div className="grid gap-5 xl:grid-cols-[1fr_minmax(260px,320px)]">
@@ -382,7 +382,7 @@ function Overview({
         </InfoRow>
         <InfoRow icon={<Phone />} label="Phone">
           {patient.phone ? (
-            <a href={`tel:${patient.phone.replace(/\s/g, '')}`} className="hover:text-brand-soft hover:underline">
+            <a href={`tel:${patient.phone.replace(/\s/g, '')}`} className="hover:text-accent hover:underline">
               {patient.phone}
             </a>
           ) : (
@@ -391,7 +391,7 @@ function Overview({
         </InfoRow>
         <InfoRow icon={<Mail />} label="Email">
           {patient.email ? (
-            <a href={`mailto:${patient.email}`} className="hover:text-brand-soft hover:underline">
+            <a href={`mailto:${patient.email}`} className="hover:text-accent hover:underline">
               {patient.email}
             </a>
           ) : (
@@ -408,14 +408,14 @@ function Overview({
 
       <div className="space-y-3">
         <div className="subpanel p-4">
-          <p className="text-xs font-semibold text-muted">Next appointment</p>
+          <p className="text-xs font-medium text-muted">Next appointment</p>
           {next ? (
             <Link
               to={`/calendar?date=${fmt.iso(next.start)}&appointment=${next.id}`}
-              className="mt-2 block rounded-lg hover:text-brand-soft"
+              className="mt-2 block rounded-lg hover:text-accent"
             >
-              <p className="flex items-center gap-2 font-semibold text-ink">
-                <CalendarClock className="size-4 text-brand-soft" aria-hidden />
+              <p className="flex items-center gap-2 font-medium text-ink">
+                <CalendarClock className="size-4 text-muted" aria-hidden />
                 {fmt.dayTime(next.start)}
               </p>
               <p className="mt-0.5 text-xs text-muted">
@@ -438,13 +438,13 @@ function Overview({
         </div>
         <div className="subpanel grid grid-cols-2 gap-px overflow-hidden p-0">
           {stats.map((s) => (
-            <div key={s.label} className="bg-panel-2/40 px-4 py-3">
-              <p className="text-xl font-bold text-ink">{s.value}</p>
+            <div key={s.label} className="bg-surface-2 px-4 py-3">
+              <p className="text-xl font-medium text-ink">{s.value}</p>
               <p className="text-xs text-muted">{s.label}</p>
             </div>
           ))}
         </div>
-        <p className="px-1 text-xs text-faint">
+        <p className="px-1 text-xs text-muted">
           {lastVisit ? `Last seen ${fmt.date(lastVisit.start)} for ${serviceById.get(lastVisit.serviceId)?.name}.` : 'Not seen yet.'}
         </p>
       </div>
@@ -480,25 +480,25 @@ function AppointmentList({ title, items, empty }: { title: string; items: Appoin
   const { serviceById, staffById } = useLookups()
   return (
     <section>
-      <h3 className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">
-        {title} <span className="text-faint">({items.length})</span>
+      <h3 className="mb-2 text-xs font-medium text-muted">
+        {title} <span className="text-muted">({items.length})</span>
       </h3>
       {items.length === 0 ? (
         <p className="text-muted">{empty}</p>
       ) : (
-        <ul className="divide-y divide-line-soft/70 rounded-xl border border-line-soft">
+        <ul className="divide-y divide-line-soft rounded-lg border border-line-soft">
           {items.map((a) => (
             <li key={a.id}>
               <Link
                 to={`/calendar?date=${fmt.iso(a.start)}&appointment=${a.id}`}
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-panel-2/70"
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 hover:bg-surface-2"
               >
                 <span className="w-36 shrink-0">
-                  <span className="block font-semibold text-ink">{fmt.dayWithYear(a.start)}</span>
+                  <span className="block font-medium text-ink">{fmt.dayWithYear(a.start)}</span>
                   <span className="block text-xs text-muted">{fmt.timeRange(a.start, a.end)}</span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-body">{serviceById.get(a.serviceId)?.name}</span>
+                  <span className="block truncate text-ink">{serviceById.get(a.serviceId)?.name}</span>
                   <span className="block truncate text-xs text-muted">{staffById.get(a.staffId)?.name}</span>
                 </span>
                 <StatusPill status={a.status} />
@@ -569,9 +569,9 @@ function Notes({ patient }: { patient: Patient }) {
       ) : (
         <ol className="space-y-2.5">
           {patient.notes.map((n) => (
-            <li key={n.id} className="rounded-xl border border-line-soft px-4 py-3">
-              <p className="whitespace-pre-line text-body">{n.text}</p>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-faint">
+            <li key={n.id} className="rounded-lg border border-line-soft px-4 py-3">
+              <p className="whitespace-pre-line text-ink">{n.text}</p>
+              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
                 <UserRound className="size-3.5" aria-hidden />
                 {n.author}, {fmt.date(n.createdAt)} at {fmt.time(n.createdAt)}
               </p>
@@ -646,23 +646,20 @@ function Files({ patient }: { patient: Patient }) {
       {patient.files.length === 0 ? (
         <EmptyState icon={<FileText />} title="No files" description="Upload letters, results or images to keep them with this record." />
       ) : (
-        <ul className="divide-y divide-line-soft/70 rounded-xl border border-line-soft">
+        <ul className="divide-y divide-line-soft rounded-lg border border-line-soft">
           {patient.files.map((f) => (
             <li key={f.id} className="flex items-center gap-3 px-4 py-3">
               <span
                 className={cn(
-                  'flex size-9 shrink-0 items-center justify-center rounded-lg [&_svg]:size-4',
-                  f.kind === 'pdf' && 'bg-st-cancelled/15 text-bad',
-                  f.kind === 'image' && 'bg-electric/15 text-[#9db5ff]',
-                  f.kind === 'doc' && 'bg-brand/15 text-brand-soft',
+                  'flex size-9 shrink-0 items-center justify-center rounded-md border border-line-soft bg-surface-2 text-muted [&_svg]:size-4',
                 )}
                 aria-hidden
               >
                 {FILE_ICONS[f.kind]}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-semibold text-ink">{f.name}</p>
-                <p className="text-xs text-faint">
+                <p className="truncate font-medium text-ink">{f.name}</p>
+                <p className="text-xs text-muted">
                   {f.kind.toUpperCase()}, {formatSize(f.sizeKb)}, added {fmt.date(f.uploadedAt)}
                 </p>
               </div>

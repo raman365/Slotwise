@@ -201,16 +201,16 @@ export default function CalendarPage() {
             <button
               type="button"
               onClick={() => setQuery({ view: 'day', date: fmt.iso(day) })}
-              className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 hover:bg-panel-3"
+              className="inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 hover:bg-surface-2"
               aria-label={`Show ${fmt.dayFull(day)} in day view`}
             >
-              <span className={cn('text-[13px] font-semibold', isToday(day) ? 'text-brand-soft' : 'text-ink')}>
+              <span className={cn('text-[13px]', isToday(day) ? 'font-medium text-ink' : 'text-muted')}>
                 {fmt.weekdayShort(day)}
               </span>
               <span
                 className={cn(
-                  'text-[13px] font-semibold',
-                  isToday(day) ? 'rounded-full bg-brand px-1.5 text-white' : 'text-ink',
+                  'text-[13px] font-medium',
+                  isToday(day) ? 'rounded-full bg-ink px-1.5 text-white' : 'text-ink',
                 )}
               >
                 {day.getDate()}
@@ -232,9 +232,9 @@ export default function CalendarPage() {
         appointments: visible.filter((a) => a.staffId === s.id),
         header: (
           <span className="flex items-center justify-center gap-2 text-left">
-            <Avatar name={s.name} seed={s.id} size="xs" />
+            <Avatar name={s.name} size="xs" />
             <span className="min-w-0">
-              <span className="block truncate text-[12.5px] font-semibold text-ink">{s.name}</span>
+              <span className="block truncate text-[12.5px] font-medium text-ink">{s.name}</span>
               <span className="block truncate text-[11px] text-muted">{w ? fmt.timeRange(w.start, w.end) : 'Not working'}</span>
             </span>
           </span>
@@ -511,7 +511,7 @@ export default function CalendarPage() {
       <div className="grid gap-4 xl:grid-cols-[272px_minmax(0,1fr)]">
         {isSmall ? (
           <details className="group panel overflow-hidden">
-            <summary className="cursor-pointer list-none px-4 py-3 font-semibold text-ink marker:hidden">
+            <summary className="cursor-pointer list-none px-4 py-3 font-medium text-ink marker:hidden">
               Month and staff filter
               <span className="ml-2 text-xs font-normal text-muted">
                 {visibleStaff.length} of {calendarStaff.length} staff shown
@@ -532,7 +532,7 @@ export default function CalendarPage() {
               <button
                 type="button"
                 onClick={() => step(-1)}
-                className="rounded-md p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+                className="rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
                 aria-label={`Previous ${view}`}
               >
                 <ChevronLeft className="size-4" />
@@ -540,7 +540,7 @@ export default function CalendarPage() {
               <button
                 type="button"
                 onClick={() => step(1)}
-                className="rounded-md p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+                className="rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
                 aria-label={`Next ${view}`}
               >
                 <ChevronRight className="size-4" />
@@ -561,7 +561,7 @@ export default function CalendarPage() {
                   , filtered.{' '}
                   <button
                     type="button"
-                    className="font-semibold text-brand-soft hover:text-ink"
+                    className="font-medium text-accent hover:text-accent-hover hover:underline"
                     onClick={() => setFilters({ hiddenStatuses: [], hiddenServices: [] })}
                   >
                     Show all
@@ -641,8 +641,8 @@ export default function CalendarPage() {
               {activeAppointment && (
                 <div
                   className={cn(
-                    'relative h-full w-full cursor-grabbing rounded-[8px] opacity-95 shadow-[var(--shadow-pop)] ring-2',
-                    !drag ? 'ring-white/40' : drag.reason ? 'ring-bad' : 'ring-good',
+                    'relative h-full w-full cursor-grabbing rounded-[5px] opacity-95 shadow-[var(--shadow-pop)] ring-2',
+                    !drag ? 'ring-line-strong' : drag.reason ? 'ring-bad' : 'ring-good',
                   )}
                 >
                   <TileFace
@@ -655,7 +655,7 @@ export default function CalendarPage() {
                   {drag && (
                     <span
                       className={cn(
-                        'absolute -top-7 left-0 flex items-center gap-1 rounded-md border bg-panel-2 px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap shadow-[var(--shadow-pop)]',
+                        'absolute -top-7 left-0 flex items-center gap-1 rounded-md border bg-surface px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap shadow-[var(--shadow-pop)]',
                         drag.reason ? 'border-bad/50 text-bad' : 'border-good/50 text-good',
                       )}
                     >
@@ -676,8 +676,8 @@ export default function CalendarPage() {
 
           {drag?.reason && (
             <div className="pointer-events-none fixed inset-x-4 bottom-6 z-[80] flex justify-center" aria-hidden>
-              <p className="max-w-md rounded-lg border border-bad/50 bg-panel-2 px-3.5 py-2.5 text-[12.5px] text-ink shadow-[var(--shadow-pop)]">
-                <span className="font-semibold text-bad">Cannot drop here. </span>
+              <p className="max-w-md rounded-lg border border-bad/50 bg-surface px-3.5 py-2.5 text-[12.5px] text-ink shadow-[var(--shadow-pop)]">
+                <span className="font-medium text-bad">Cannot drop here. </span>
                 {drag.reason}
               </p>
             </div>
@@ -685,7 +685,7 @@ export default function CalendarPage() {
 
           {selected && isWide && (
             <aside
-              className="absolute top-3 right-3 z-30 flex max-h-[calc(100%-1.5rem)] w-[320px] animate-pop-in flex-col overflow-hidden rounded-[var(--radius-panel)] border border-line-strong/70 bg-panel shadow-[var(--shadow-pop)]"
+              className="absolute top-3 right-3 z-30 flex max-h-[calc(100%-1.5rem)] w-[320px] animate-pop-in flex-col overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface shadow-[var(--shadow-pop)]"
               aria-label="Edit appointment"
             >
               <EditAppointmentPanel appointment={selected} onClose={close} />

@@ -3,13 +3,13 @@ import { STATUS_META } from '../../lib/status'
 import { cn } from '../../lib/cn'
 
 const STYLES: Record<AppointmentStatus, string> = {
-  confirmed: 'bg-st-confirmed text-st-confirmed-ink',
-  scheduled: 'bg-st-scheduled text-white',
-  in_progress: 'bg-st-progress text-white',
-  pending: 'bg-st-pending text-st-pending-ink',
-  cancelled: 'bg-st-cancelled text-white',
-  no_show: 'bg-st-noshow text-white',
-  completed: 'bg-st-completed/10 text-st-completed ring-1 ring-inset ring-st-completed/40',
+  confirmed: 'bg-st-confirmed/10 text-st-confirmed',
+  scheduled: 'bg-st-scheduled/10 text-st-scheduled',
+  in_progress: 'bg-st-progress/10 text-st-progress',
+  pending: 'bg-st-pending/10 text-st-pending',
+  cancelled: 'bg-st-cancelled/10 text-st-cancelled',
+  no_show: 'bg-st-noshow/10 text-st-noshow',
+  completed: 'bg-st-completed/10 text-st-completed',
 }
 
 export function StatusPill({ status, className }: { status: AppointmentStatus; className?: string }) {
@@ -18,7 +18,7 @@ export function StatusPill({ status, className }: { status: AppointmentStatus; c
     <span
       title={meta.hint}
       className={cn(
-        'inline-flex h-[22px] shrink-0 items-center rounded-md px-2 text-[11px] leading-none font-semibold whitespace-nowrap',
+        'inline-flex h-5 shrink-0 items-center rounded px-1.5 text-[11px] leading-none font-medium whitespace-nowrap',
         STYLES[status],
         className,
       )}

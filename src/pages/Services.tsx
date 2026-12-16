@@ -14,7 +14,7 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ServiceIcon } from '../components/ui/ServiceIcon'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { ServiceFormDialog } from '../components/services/ServiceFormDialog'
-import { TILE_BG } from '../components/calendar/AppointmentTile'
+import { SERVICE_STRIPE } from '../components/ui/serviceColor'
 
 export default function ServicesPage() {
   const db = useDb()
@@ -89,9 +89,9 @@ function ServiceCard({ service: s, onEdit }: { service: Service; onEdit: () => v
     <article className="panel flex h-full flex-col" aria-label={s.name}>
       <div className="flex items-center gap-3 border-b border-line-soft px-5 py-4">
         <span
-          className={cn('flex size-11 shrink-0 items-center justify-center rounded-xl text-tile-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.8)]', TILE_BG[s.color])}
+          className={cn('flex size-10 shrink-0 items-center justify-center rounded-md border border-l-[3px] border-line bg-surface-2 text-muted', SERVICE_STRIPE[s.color])}
         >
-          <ServiceIcon icon={s.icon} className="size-5" />
+          <ServiceIcon icon={s.icon} className="size-[18px]" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-[15px] font-semibold text-ink">{s.name}</h2>
@@ -111,37 +111,37 @@ function ServiceCard({ service: s, onEdit }: { service: Service; onEdit: () => v
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[13px] text-body">{s.description || <span className="text-faint">No description.</span>}</p>
+        <p className="text-[13px] text-ink">{s.description || <span className="text-muted">No description.</span>}</p>
         <dl className="mt-4 grid grid-cols-3 gap-2 text-xs">
           <div className="rounded-lg border border-line-soft px-3 py-2">
-            <dt className="flex items-center gap-1 text-faint">
+            <dt className="flex items-center gap-1 text-muted">
               <Clock3 className="size-3.5" aria-hidden /> Duration
             </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-ink">{s.durationMin} min</dd>
+            <dd className="mt-0.5 text-sm font-medium text-ink">{s.durationMin} min</dd>
           </div>
           <div className="rounded-lg border border-line-soft px-3 py-2">
-            <dt className="flex items-center gap-1 text-faint">
+            <dt className="flex items-center gap-1 text-muted">
               <Timer className="size-3.5" aria-hidden /> Buffer
             </dt>
-            <dd className="mt-0.5 text-sm font-semibold text-ink">{s.bufferMin} min</dd>
+            <dd className="mt-0.5 text-sm font-medium text-ink">{s.bufferMin} min</dd>
           </div>
           <div className="rounded-lg border border-line-soft px-3 py-2">
-            <dt className="text-faint">Upcoming</dt>
-            <dd className="mt-0.5 text-sm font-semibold text-ink">{counts.upcoming}</dd>
+            <dt className="text-muted">Upcoming</dt>
+            <dd className="mt-0.5 text-sm font-medium text-ink">{counts.upcoming}</dd>
           </div>
         </dl>
 
         <div className="mt-4">
-          <p className="mb-2 text-xs font-semibold text-muted">Who can deliver it</p>
+          <p className="mb-2 text-xs font-medium text-muted">Who can deliver it</p>
           {staff.length === 0 ? (
             <p className="text-xs text-bad">Nobody yet, so it cannot be booked.</p>
           ) : (
             <ul className="space-y-1.5">
               {staff.map((p) => (
                 <li key={p.id} className={cn('flex items-center gap-2 text-[13px]', !p.active && 'opacity-60')}>
-                  <Avatar name={p.name} seed={p.id} size="xs" />
-                  <span className="text-body">{p.name}</span>
-                  {!p.active && <span className="text-[11px] text-faint">(not taking bookings)</span>}
+                  <Avatar name={p.name} size="xs" />
+                  <span className="text-ink">{p.name}</span>
+                  {!p.active && <span className="text-[11px] text-muted">(not taking bookings)</span>}
                 </li>
               ))}
             </ul>

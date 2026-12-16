@@ -2,15 +2,14 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { Link, type LinkProps } from 'react-router'
 import { cn } from '../../lib/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'electric'
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'icon' | 'icon-sm'
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-brand text-white shadow-[var(--shadow-brand)] hover:bg-brand-hover active:bg-brand-press',
-  electric: 'bg-electric text-white shadow-[0_8px_22px_-10px_rgb(61_107_255/0.9)] hover:bg-electric-hover',
-  secondary: 'border border-line bg-panel-2 text-ink hover:border-line-strong hover:bg-panel-3',
-  ghost: 'text-muted hover:bg-panel-3 hover:text-ink',
-  danger: 'bg-st-cancelled text-white hover:bg-[#e0484e]',
+  primary: 'bg-accent text-white hover:bg-accent-hover',
+  secondary: 'border border-line bg-surface text-ink hover:bg-surface-2',
+  ghost: 'text-muted hover:bg-surface-2 hover:text-ink',
+  danger: 'bg-bad text-white hover:bg-bad/90',
 }
 
 const SIZES: Record<ButtonSize, string> = {
@@ -22,7 +21,7 @@ const SIZES: Record<ButtonSize, string> = {
 
 export function buttonClass(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md', className?: string) {
   return cn(
-    'inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] font-semibold whitespace-nowrap transition-colors select-none',
+    'inline-flex shrink-0 items-center justify-center rounded-[var(--radius-control)] font-medium whitespace-nowrap transition-colors select-none',
     'disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0',
     VARIANTS[variant],
     SIZES[size],

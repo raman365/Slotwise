@@ -18,17 +18,9 @@ import { EmptyState } from '../components/ui/EmptyState'
 import { ServiceIcon } from '../components/ui/ServiceIcon'
 import { ConfirmDialog } from '../components/ui/ConfirmDialog'
 import { StaffFormDialog } from '../components/staff/StaffFormDialog'
+import { SERVICE_SWATCH } from '../components/ui/serviceColor'
 
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-
-const TILE_DOT: Record<string, string> = {
-  mint: 'bg-tile-mint',
-  lavender: 'bg-tile-lavender',
-  lemon: 'bg-tile-lemon',
-  sky: 'bg-tile-sky',
-  peach: 'bg-tile-peach',
-  rose: 'bg-tile-rose',
-}
 
 export default function StaffPage() {
   const db = useDb()
@@ -119,25 +111,25 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
   return (
     <article className={cn('panel flex h-full flex-col p-5', !staff.active && 'opacity-75')} aria-label={staff.name}>
       <header className="flex items-start gap-3.5">
-        <Avatar name={staff.name} seed={staff.id} size="lg" active={staff.active} />
+        <Avatar name={staff.name} size="lg" active={staff.active} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-[15px] font-semibold text-ink">{staff.name}</h2>
             {staff.active ? (
-              <span className="rounded-md bg-st-confirmed/15 px-1.5 py-0.5 text-[11px] font-semibold text-good">Active</span>
+              <span className="rounded-md bg-st-confirmed/15 px-1.5 py-0.5 text-[11px] font-medium text-good">Active</span>
             ) : (
-              <span className="rounded-md bg-st-noshow/40 px-1.5 py-0.5 text-[11px] font-semibold text-muted">Not taking bookings</span>
+              <span className="rounded-md bg-st-noshow/40 px-1.5 py-0.5 text-[11px] font-medium text-muted">Not taking bookings</span>
             )}
           </div>
           <p className="text-xs text-muted">{staff.role}</p>
-          <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-body">
-            <a href={`mailto:${staff.email}`} className="inline-flex min-w-0 max-w-full items-center gap-1.5 hover:text-brand-soft">
-              <Mail className="size-3.5 shrink-0 text-faint" aria-hidden />
+          <p className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink">
+            <a href={`mailto:${staff.email}`} className="inline-flex min-w-0 max-w-full items-center gap-1.5 hover:text-accent">
+              <Mail className="size-3.5 shrink-0 text-muted" aria-hidden />
               <span className="truncate">{staff.email}</span>
             </a>
             {staff.phone && (
               <span className="inline-flex items-center gap-1.5">
-                <Phone className="size-3.5 text-faint" aria-hidden />
+                <Phone className="size-3.5 text-muted" aria-hidden />
                 {staff.phone}
               </span>
             )}
@@ -166,8 +158,8 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
       </header>
 
       <div className="mt-4">
-        <p className="mb-1.5 text-xs font-semibold text-muted">
-          Working hours <span className="font-normal text-faint">({weeklyHours(staff.workingHours)} hours a week)</span>
+        <p className="mb-1.5 text-xs font-medium text-muted">
+          Working hours <span className="font-normal text-muted">({weeklyHours(staff.workingHours)} hours a week)</span>
         </p>
         <ol className="grid grid-cols-7 gap-1" aria-label="Working hours by day">
           {WEEKDAYS.map((d) => {
@@ -177,18 +169,18 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
                 key={d}
                 className={cn(
                   'rounded-lg border px-1 py-1.5 text-center',
-                  h ? 'border-brand/40 bg-brand/10' : 'border-line-soft bg-night-2/40',
+                  h ? 'border-line bg-surface' : 'border-line-soft bg-sunken',
                 )}
               >
-                <span className={cn('block text-[11px] font-semibold', h ? 'text-ink' : 'text-faint')}>{DAY_SHORT[d - 1]}</span>
+                <span className={cn('block text-[11px] font-medium', h ? 'text-ink' : 'text-muted')}>{DAY_SHORT[d - 1]}</span>
                 {h ? (
-                  <span className="mt-0.5 block text-[10.5px] leading-tight text-body">
+                  <span className="mt-0.5 block text-[10.5px] leading-tight text-ink">
                     {h.start}
                     <span className="sr-only"> to </span>
                     <span className="block text-muted">{h.end}</span>
                   </span>
                 ) : (
-                  <span className="mt-0.5 block text-[10.5px] leading-tight text-faint">
+                  <span className="mt-0.5 block text-[10.5px] leading-tight text-muted">
                     Off
                     <span className="block">&nbsp;</span>
                   </span>
@@ -200,14 +192,14 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
       </div>
 
       <div className="mt-4">
-        <p className="mb-1.5 text-xs font-semibold text-muted">Services</p>
+        <p className="mb-1.5 text-xs font-medium text-muted">Services</p>
         <ul className="flex flex-wrap gap-1.5">
           {staff.serviceIds.map((id) => {
             const s = serviceById.get(id)
             if (!s) return null
             return (
-              <li key={id} className="inline-flex items-center gap-1.5 rounded-full border border-line-soft bg-panel-2 py-1 pr-2.5 pl-2 text-xs text-body">
-                <span className={cn('size-2 rounded-full', TILE_DOT[s.color])} aria-hidden />
+              <li key={id} className="inline-flex items-center gap-1.5 rounded-full border border-line-soft bg-surface-2 py-1 pr-2.5 pl-2 text-xs text-ink">
+                <span className={cn('size-2 rounded-full', SERVICE_SWATCH[s.color])} aria-hidden />
                 <ServiceIcon icon={s.icon} className="size-3.5 text-muted" />
                 {s.name}
               </li>
@@ -218,23 +210,23 @@ function StaffCard({ staff, onEdit }: { staff: Staff; onEdit: () => void }) {
 
       <div className="mt-auto grid grid-cols-3 gap-3 border-t border-line-soft pt-4 text-xs">
         <div>
-          <p className="text-lg font-bold text-ink">{stats.count}</p>
+          <p className="text-lg font-medium text-ink">{stats.count}</p>
           <p className="text-muted">Booked this week</p>
         </div>
         <div className="col-span-2">
           <div className="flex items-baseline justify-between">
-            <p className="text-lg font-bold text-ink">{utilPct}%</p>
+            <p className="text-lg font-medium text-ink">{utilPct}%</p>
             <p className="text-muted">Utilisation this week</p>
           </div>
           <div
-            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-night-2"
+            className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-sunken"
             role="meter"
             aria-label={`${staff.name} utilisation this week`}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={utilPct}
           >
-            <div className="h-full rounded-full bg-gradient-to-r from-brand to-electric" style={{ width: `${utilPct}%` }} />
+            <div className="h-full rounded-full bg-accent" style={{ width: `${utilPct}%` }} />
           </div>
         </div>
       </div>

@@ -22,19 +22,19 @@ export function UserMenu() {
         aria-label={`Account: ${name}`}
         className="rounded-full ring-2 ring-transparent transition hover:ring-line-strong"
       >
-        <Avatar name={name} size="md" active />
+        <Avatar name={name} size="md" />
       </button>
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-60 animate-pop-in overflow-hidden rounded-xl border border-line bg-panel-2 py-1 shadow-[var(--shadow-pop)]">
+        <div className="absolute right-0 z-40 mt-2 w-60 animate-pop-in overflow-hidden rounded-lg border border-line bg-surface py-1 shadow-[var(--shadow-pop)]">
           <div className="px-4 py-3">
-            <p className="font-semibold text-ink">{name}</p>
+            <p className="font-medium text-ink">{name}</p>
             <p className="text-xs text-muted">Practice manager, {db.settings.businessName}</p>
           </div>
           <div className="border-t border-line-soft py-1">
             <Link
               to="/settings"
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 px-4 py-2 text-body hover:bg-panel-3 hover:text-ink"
+              className="flex items-center gap-2.5 px-4 py-2 text-ink hover:bg-surface-2"
             >
               <Settings className="size-4 text-muted" aria-hidden />
               Settings
@@ -43,7 +43,7 @@ export function UserMenu() {
               href={`${window.location.pathname}#/book`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2.5 px-4 py-2 text-body hover:bg-panel-3 hover:text-ink"
+              className="flex items-center gap-2.5 px-4 py-2 text-ink hover:bg-surface-2"
             >
               <ExternalLink className="size-4 text-muted" aria-hidden />
               Open booking page

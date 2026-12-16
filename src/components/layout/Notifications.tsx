@@ -39,17 +39,17 @@ export function Notifications() {
         aria-expanded={open}
         aria-haspopup="true"
         aria-label={count ? `Notifications, ${count} new` : 'Notifications'}
-        className="relative flex size-9 items-center justify-center rounded-full text-body hover:bg-panel-2 hover:text-ink"
+        className="relative flex size-9 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-ink"
       >
         <Bell className="size-[18px]" />
         {count > 0 && (
-          <span className="absolute top-1.5 right-1.5 flex size-2.5 items-center justify-center rounded-full bg-brand ring-2 ring-night" />
+          <span className="absolute top-1.5 right-1.5 flex size-2.5 items-center justify-center rounded-full bg-st-pending ring-2 ring-canvas" />
         )}
       </button>
       {open && (
-        <div className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] animate-pop-in overflow-hidden rounded-xl border border-line bg-panel-2 shadow-[var(--shadow-pop)]">
+        <div className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] animate-pop-in overflow-hidden rounded-lg border border-line bg-surface shadow-[var(--shadow-pop)]">
           <div className="border-b border-line-soft px-4 py-3">
-            <p className="font-semibold text-ink">Notifications</p>
+            <p className="font-medium text-ink">Notifications</p>
           </div>
           <div className="max-h-[60vh] overflow-y-auto py-1">
             {count === 0 && <p className="px-4 py-6 text-center text-muted">Nothing needs your attention right now.</p>}
@@ -59,9 +59,9 @@ export function Notifications() {
                 key={a.id}
                 to={`/calendar?date=${fmt.iso(a.start)}&appointment=${a.id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2 hover:bg-panel-3"
+                className="flex items-center gap-3 px-4 py-2 hover:bg-surface-2"
               >
-                <span className="w-11 shrink-0 font-semibold text-ink">{fmt.time(a.start)}</span>
+                <span className="w-11 shrink-0 font-medium text-ink">{fmt.time(a.start)}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-ink">
                     {patientById.get(a.patientId)?.firstName} {patientById.get(a.patientId)?.lastName}
@@ -79,7 +79,7 @@ export function Notifications() {
                 key={a.id}
                 to={`/appointments?status=pending&range=upcoming`}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3 px-4 py-2 hover:bg-panel-3"
+                className="flex items-center gap-3 px-4 py-2 hover:bg-surface-2"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-st-pending/15 text-st-pending">
                   <Globe className="size-4" aria-hidden />
@@ -98,7 +98,7 @@ export function Notifications() {
               <Link
                 to="/appointments?status=pending&range=upcoming"
                 onClick={() => setOpen(false)}
-                className="block px-4 py-2.5 text-xs font-semibold text-brand-soft hover:text-ink"
+                className="block px-4 py-2.5 text-xs font-medium text-accent hover:text-accent-hover hover:underline"
               >
                 Review all {pending.length} requests
               </Link>

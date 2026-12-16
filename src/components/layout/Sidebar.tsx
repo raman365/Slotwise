@@ -13,12 +13,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col px-3.5 pt-5 pb-4">
-      <NavLink to="/" onClick={onNavigate} className="mb-7 ml-1.5 self-start rounded-lg" aria-label="Slotwise dashboard">
+      <NavLink to="/" onClick={onNavigate} className="mb-6 ml-2 self-start rounded-md" aria-label="Slotwise dashboard">
         <Logo />
       </NavLink>
 
       <nav aria-label="Main" className="flex-1">
-        <ul className="space-y-1">
+        <ul className="space-y-0.5">
           {items.map(({ to, label, icon: Icon, end }) => (
             <li key={to}>
               <NavLink
@@ -27,14 +27,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(
-                    'group flex h-10 items-center gap-3 rounded-[10px] px-3 text-[13.5px] font-medium transition-colors',
+                    'flex h-9 items-center gap-3 rounded-[var(--radius-control)] px-2.5 text-[13.5px] transition-colors',
                     isActive
-                      ? 'bg-brand text-white shadow-[0_10px_26px_-12px_rgb(123_77_255/0.95)]'
-                      : 'text-muted hover:bg-panel-2 hover:text-ink',
+                      ? 'bg-surface-3 font-medium text-accent'
+                      : 'text-muted hover:bg-surface-2 hover:text-ink',
                   )
                 }
               >
-                <Icon className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden />
+                <Icon className="size-[18px] shrink-0" strokeWidth={1.75} aria-hidden />
                 {label}
               </NavLink>
             </li>
@@ -42,10 +42,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </ul>
       </nav>
 
-      <div className="mt-6 rounded-xl border border-line-soft bg-panel/80 p-3.5">
+      <div className="mt-6 rounded-[var(--radius-panel)] border border-line p-3">
         <div className="flex items-center gap-2 text-ink">
-          <Globe className="size-4 text-brand-soft" aria-hidden />
-          <p className="text-[13px] font-semibold">Online booking</p>
+          <Globe className="size-4 text-muted" aria-hidden />
+          <p className="text-[13px] font-medium">Online booking</p>
         </div>
         <p className="mt-1 text-xs text-muted">
           {terms.people} book themselves in from your public page.
@@ -54,14 +54,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           href={bookingUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-soft hover:text-ink"
+          className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-hover hover:underline"
         >
           Open booking page
           <ExternalLink className="size-3.5" aria-hidden />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </div>
-      {db && <p className="mt-3 truncate px-1.5 text-[11px] text-faint">{db.settings.businessName}</p>}
+      {db && <p className="mt-3 truncate px-1.5 text-[11px] text-muted">{db.settings.businessName}</p>}
     </div>
   )
 }

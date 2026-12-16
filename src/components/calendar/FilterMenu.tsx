@@ -48,18 +48,18 @@ export function FilterMenu({
       >
         Filter
         {count > 0 && (
-          <span className="ml-0.5 rounded-full bg-brand px-1.5 text-[11px] leading-[18px] text-white" aria-label={`${count} hidden`}>
+          <span className="ml-0.5 rounded-full bg-surface-3 px-1.5 text-[11px] leading-[18px] text-ink" aria-label={`${count} hidden`}>
             {count}
           </span>
         )}
       </Button>
       {open && (
-        <div className="absolute left-0 z-40 mt-2 w-[min(19rem,calc(100vw-2rem))] animate-pop-in rounded-xl border border-line bg-panel-2 p-4 shadow-[var(--shadow-pop)]">
+        <div className="absolute left-0 z-40 mt-2 w-[min(19rem,calc(100vw-2rem))] animate-pop-in rounded-lg border border-line bg-surface p-4 shadow-[var(--shadow-pop)]">
           <fieldset>
             <legend className="mb-2 text-xs font-medium text-muted">Show statuses</legend>
             <div className="grid grid-cols-2 gap-x-3 gap-y-2">
               {APPOINTMENT_STATUSES.map((s) => (
-                <label key={s} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-body">
+                <label key={s} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-ink">
                   <Checkbox
                     checked={!filters.hiddenStatuses.includes(s)}
                     onChange={() => onChange({ ...filters, hiddenStatuses: toggle(filters.hiddenStatuses, s) })}
@@ -74,7 +74,7 @@ export function FilterMenu({
             <legend className="mb-2 text-xs font-medium text-muted">Show services</legend>
             <div className="space-y-2">
               {services.map((s) => (
-                <label key={s.id} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-body">
+                <label key={s.id} className="flex cursor-pointer items-center gap-2 text-[12.5px] text-ink">
                   <Checkbox
                     checked={!filters.hiddenServices.includes(s.id)}
                     onChange={() => onChange({ ...filters, hiddenServices: toggle(filters.hiddenServices, s.id) })}

@@ -114,7 +114,7 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
         className={cn(
           'flex size-8 items-center justify-center rounded-lg [&_svg]:size-4',
           // A custom trigger style replaces the default colours rather than fighting them.
-          triggerClassName ?? cn('text-muted hover:bg-panel-3 hover:text-ink', open && 'bg-panel-3 text-ink'),
+          triggerClassName ?? cn('text-muted hover:bg-surface-2 hover:text-ink', open && 'bg-surface-3 text-ink'),
         )}
       >
         {trigger}
@@ -129,7 +129,7 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
             aria-label={label}
             onKeyDown={onKeyDown}
             style={{ top: pos.top, right: pos.right }}
-            className="fixed z-[65] min-w-48 animate-pop-in rounded-xl border border-line bg-panel-2 p-1.5 shadow-[var(--shadow-pop)]"
+            className="fixed z-[65] min-w-48 animate-pop-in rounded-lg border border-line bg-surface p-1.5 shadow-[var(--shadow-pop)]"
           >
             {items.map((item) => (
               <div key={item.label}>
@@ -143,7 +143,7 @@ export function Menu({ label, trigger, items, triggerClassName }: MenuProps) {
                     'flex h-8 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] focus:outline-none [&_svg]:size-4 [&_svg]:shrink-0',
                     item.danger
                       ? 'text-bad hover:bg-st-cancelled/15 focus:bg-st-cancelled/15'
-                      : 'text-body hover:bg-panel-3 hover:text-ink focus:bg-panel-3 focus:text-ink',
+                      : 'text-ink hover:bg-surface-2 focus:bg-surface-3 focus:text-ink',
                   )}
                 >
                   <span className={cn(!item.danger && 'text-muted')}>{item.icon}</span>

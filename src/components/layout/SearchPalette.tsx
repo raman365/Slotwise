@@ -56,7 +56,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
         label: `${p.firstName} ${p.lastName}`,
         detail: `#${p.code}, ${p.phone}`,
         to: `/patients/${p.id}`,
-        leading: <Avatar name={`${p.firstName} ${p.lastName}`} seed={p.id} size="xs" />,
+        leading: <Avatar name={`${p.firstName} ${p.lastName}`} size="xs" />,
       }))
     const staff: Result[] = db.staff
       .filter((s) => matches(q, s.name, s.role))
@@ -67,7 +67,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
         label: s.name,
         detail: s.role,
         to: `/staff?id=${s.id}`,
-        leading: <Avatar name={s.name} seed={s.id} size="xs" />,
+        leading: <Avatar name={s.name} size="xs" />,
       }))
     const services: Result[] = db.services
       .filter((s) => matches(q, s.name))
@@ -78,7 +78,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
         label: s.name,
         detail: `${s.durationMin} minutes`,
         to: `/services?id=${s.id}`,
-        leading: <ServiceIcon icon={s.icon} className="size-4 text-brand-soft" />,
+        leading: <ServiceIcon icon={s.icon} className="size-4 text-muted" />,
       }))
     return [...people, ...staff, ...services, ...pages]
   }, [query, db.patients, db.staff, db.services, terms])
@@ -127,7 +127,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
           aria-activedescendant={results[active] ? `${listId}-${active}` : undefined}
           aria-label={`Search ${terms.peopleLower}, staff, services and pages`}
           placeholder={`Search ${terms.peopleLower}, staff or services`}
-          className="h-14 w-full bg-transparent text-[15px] text-ink placeholder:text-faint focus:outline-none"
+          className="h-14 w-full bg-transparent text-[15px] text-ink placeholder:text-muted focus:outline-none"
         />
         <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 text-[11px] text-muted sm:inline">Esc</kbd>
       </div>
@@ -142,7 +142,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
           lastGroup = r.group
           return (
             <li key={r.id} role="presentation">
-              {header && <p className="px-3 pt-2.5 pb-1 text-xs font-medium text-faint">{header}</p>}
+              {header && <p className="px-3 pt-2.5 pb-1 text-xs font-medium text-muted">{header}</p>}
               <div
                 id={`${listId}-${i}`}
                 role="option"
@@ -151,7 +151,7 @@ export function SearchPalette({ open, onClose }: { open: boolean; onClose: () =>
                 onClick={() => go(r)}
                 className={cn(
                   'flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2',
-                  i === active ? 'bg-brand/20 text-ink' : 'text-body',
+                  i === active ? 'bg-surface-3 text-ink' : 'text-ink',
                 )}
               >
                 <span className="flex size-6 items-center justify-center">{r.leading}</span>

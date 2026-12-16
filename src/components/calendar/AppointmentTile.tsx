@@ -1,29 +1,11 @@
 import type { CSSProperties, KeyboardEvent } from 'react'
 import { useDraggable } from '@dnd-kit/core'
-import type { Appointment, AppointmentStatus, Patient, Service, Staff, TileColor } from '../../types'
+import type { Appointment, Patient, Service, Staff } from '../../types'
 import { STATUS_META } from '../../lib/status'
 import { fmt } from '../../lib/dates'
 import { cn } from '../../lib/cn'
 import { initials } from '../ui/Avatar'
-
-export const TILE_BG: Record<TileColor, string> = {
-  mint: 'tile-mint',
-  lavender: 'tile-lavender',
-  lemon: 'tile-lemon',
-  sky: 'tile-sky',
-  peach: 'tile-peach',
-  rose: 'tile-rose',
-}
-
-const STATUS_BAR: Record<AppointmentStatus, string> = {
-  confirmed: 'bg-st-confirmed',
-  scheduled: 'bg-st-scheduled',
-  in_progress: 'bg-st-progress',
-  pending: 'bg-st-pending',
-  cancelled: 'bg-st-cancelled',
-  no_show: 'bg-st-noshow',
-  completed: 'bg-[#2c8a57]',
-}
+import { SERVICE_STRIPE } from '../ui/serviceColor'
 
 export interface TileInfo {
   appointment: Appointment
@@ -55,18 +37,14 @@ export function TileFace({ appointment: a, patient, service, staff, selected, he
   return (
     <div
       className={cn(
-        'relative flex h-full w-full overflow-hidden rounded-[7px] text-left',
-        selected
-          ? 'bg-electric text-white shadow-[0_8px_24px_-8px_rgb(61_107_255/0.9)] ring-2 ring-white/25'
-          : cn(TILE_BG[service?.color ?? 'lavender'], 'text-tile-ink'),
-        !selected && a.status === 'pending' && 'outline-2 -outline-offset-2 outline-dashed outline-tile-ink/30',
-        !selected && a.status === 'in_progress' && 'ring-2 ring-st-progress',
-        !selected && (cancelled || a.status === 'no_show') && 'opacity-55',
-        !selected && past && !cancelled && 'opacity-80',
+        'relative flex h-full w-full overflow-hidden rounded-[5px] border border-l-[3px] border-line text-left text-ink',
+        SERVICE_STRIPE[service?.color ?? 'lavender'],
+        selected ? 'bg-surface-2 ring-2 ring-ink' : past || cancelled || a.status === 'no_show' ? 'bg-surface-2' : 'bg-surface',
+        !selected && a.status === 'pending' && 'border-dashed border-line-strong',
+        !selected && a.status === 'in_progress' && 'ring-1 ring-st-progress',
         className,
       )}
     >
-      <span aria-hidden className={cn('w-[3px] shrink-0', selected ? 'bg-white/60' : STATUS_BAR[a.status])} />
       <span
         className={cn(
           'min-w-0 flex-1',
@@ -75,19 +53,19 @@ export function TileFace({ appointment: a, patient, service, staff, selected, he
         )}
       >
         {compact ? (
-          <span className="truncate text-[10.5px] leading-none font-semibold">
+          <span className={cn('truncate text-[10.5px] leading-none font-medium', cancelled && 'text-muted line-through')}>
             {fmt.time(a.start)} {name}
           </span>
         ) : (
           <>
-            <span className={cn('block truncate text-[11.5px] leading-[14px] font-semibold', cancelled && 'line-through')}>
+            <span className={cn('block truncate text-[11.5px] leading-[14px] font-medium', (cancelled || a.status === 'no_show') && 'text-muted', cancelled && 'line-through')}>
               {name}
             </span>
-            <span className={cn('block truncate text-[10.5px] leading-[13px]', selected ? 'text-white/85' : 'text-tile-ink/75')}>
+            <span className={'block truncate text-[10.5px] leading-[13px] text-muted'}>
               {fmt.timeRange(a.start, a.end)}
             </span>
             {roomy && (
-              <span className={cn('mt-0.5 block truncate text-[10.5px] leading-[13px]', selected ? 'text-white/85' : 'text-tile-ink/75')}>
+              <span className={'mt-0.5 block truncate text-[10.5px] leading-[13px] text-muted'}>
                 {service?.name}
               </span>
             )}
@@ -97,10 +75,7 @@ export function TileFace({ appointment: a, patient, service, staff, selected, he
       {showStaff && staff && !compact && (
         <span
           aria-hidden
-          className={cn(
-            'absolute top-1 right-1 hidden size-[18px] items-center justify-center rounded-full text-[8.5px] font-bold @[96px]:flex',
-            selected ? 'bg-white/20 text-white' : 'bg-tile-ink/10 text-tile-ink',
-          )}
+          className="absolute top-1 right-1 hidden size-[18px] items-center justify-center rounded-full bg-surface-3 text-[8.5px] font-medium text-ink @[96px]:flex"
         >
           {initials(staff.name)}
         </span>
@@ -153,7 +128,7 @@ export function DraggableTile({ style, height, selected, draggable, onOpen, ...i
       data-appointment={info.appointment.id}
       style={style}
       className={cn(
-        '@container absolute rounded-[7px] p-px focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white',
+        '@container absolute rounded-[5px] p-px focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink',
         draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer',
         isDragging && 'opacity-35',
         selected && 'z-10',

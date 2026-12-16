@@ -15,7 +15,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
     <div
       role="group"
       aria-label={label}
-      className={cn('inline-flex shrink-0 rounded-[var(--radius-control)] border border-line bg-night-2/80 p-0.5', className)}
+      className={cn('inline-flex shrink-0 rounded-[var(--radius-control)] border border-line bg-sunken p-0.5', className)}
     >
       {options.map((o) => {
         const active = o.value === value
@@ -26,9 +26,9 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
             aria-pressed={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              'rounded-[7px] font-semibold transition-colors',
+              'rounded-[7px] font-medium transition-colors',
               size === 'sm' ? 'h-6 px-2.5 text-[11px]' : 'h-7 px-3.5 text-xs',
-              active ? 'bg-brand text-white shadow-[var(--shadow-brand)]' : 'text-muted hover:text-ink',
+              active ? 'bg-surface text-ink ring-1 ring-line' : 'text-muted hover:text-ink',
             )}
           >
             {o.label}

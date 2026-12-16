@@ -78,7 +78,7 @@ export function Dialog({
 
   return createPortal(
     <div className="fixed inset-0 z-[60]">
-      <div className="absolute inset-0 animate-fade-in bg-[#05041a]/70 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 animate-fade-in bg-ink/30" onClick={onClose} aria-hidden />
       <div
         className={cn(
           'pointer-events-none absolute inset-0 flex p-3 sm:p-6',
@@ -95,8 +95,8 @@ export function Dialog({
           aria-describedby={description ? descId : undefined}
           tabIndex={-1}
           className={cn(
-            'pointer-events-auto flex max-h-full w-full animate-pop-in flex-col overflow-hidden rounded-2xl border border-line-strong/70 bg-panel shadow-[var(--shadow-pop)] focus:outline-none',
-            placement === 'right' ? 'max-w-md rounded-none sm:rounded-2xl' : 'max-w-lg',
+            'pointer-events-auto flex max-h-full w-full animate-pop-in flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-[var(--shadow-pop)] focus:outline-none',
+            placement === 'right' ? 'max-w-md rounded-none sm:rounded-lg' : 'max-w-lg',
             className,
           )}
         >
@@ -114,7 +114,7 @@ export function Dialog({
             <button
               type="button"
               onClick={onClose}
-              className="-mr-1 rounded-lg p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+              className="-mr-1 rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
               aria-label="Close"
             >
               <X className="size-4" />

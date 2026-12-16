@@ -192,7 +192,7 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 rounded-lg p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+            className="-mr-1 rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
             aria-label="Close"
           >
             <X className="size-4" />
@@ -201,14 +201,14 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
       )}
 
       <div className="flex-1 space-y-3.5 overflow-y-auto px-4 pt-3 pb-4">
-        <div className="flex items-center gap-3 rounded-xl border border-line-soft bg-night-2/60 p-2.5">
-          <Avatar name={patientName} seed={a.patientId} />
+        <div className="flex items-center gap-3 rounded-lg border border-line-soft bg-sunken p-2.5">
+          <Avatar name={patientName} />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold text-ink">{patientName}</p>
+            <p className="truncate font-medium text-ink">{patientName}</p>
             <p className="flex items-center gap-2 text-xs text-muted">
               #{patient?.code}
               {a.source === 'online' && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-st-pending/12 px-1.5 py-px text-[11px] font-medium text-st-pending">
+                <span className="inline-flex items-center gap-1 rounded bg-surface-3 px-1.5 py-px text-[11px] font-medium text-ink">
                   <Globe className="size-3" aria-hidden />
                   Booked online
                 </span>
@@ -218,7 +218,7 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
           {patient && (
             <Link
               to={`/patients/${patient.id}`}
-              className="rounded-md p-1.5 text-muted hover:bg-panel-3 hover:text-ink"
+              className="rounded-md p-1.5 text-muted hover:bg-surface-2 hover:text-ink"
               aria-label={`Open ${patientName}'s record`}
               title="Open record"
             >
@@ -228,7 +228,7 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
         </div>
 
         {!editable && (
-          <p className="rounded-lg border border-line-soft bg-panel-2 px-3 py-2 text-xs text-muted">
+          <p className="rounded-lg border border-line-soft bg-surface-2 px-3 py-2 text-xs text-muted">
             This appointment is marked {STATUS_META[a.status].label}, so its time and staff can no longer be changed.
           </p>
         )}
@@ -240,7 +240,7 @@ export function EditAppointmentPanel({ appointment: a, onClose, showHeader = tru
             value={serviceId}
             disabled={!editable}
             onChange={(e) => setServiceId(e.target.value)}
-            icon={service ? <ServiceIcon icon={service.icon} className="text-brand-soft" /> : undefined}
+            icon={service ? <ServiceIcon icon={service.icon} className="text-muted" /> : undefined}
             className="w-full"
           >
             {db.services.map((s) => (
